@@ -59,7 +59,7 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "EUR",
-        "description": "Gratis para los primeros restaurantes (promoción de lanzamiento; después, 49 € + IVA)",
+        "description": "Gratis para los cinco primeros restaurantes; después, 49 € + IVA de lanzamiento",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
           "price": "0",
@@ -116,7 +116,7 @@
           "name": "¿Cuánto tarda el análisis completo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En 48 horas. Los primeros restaurantes lo tienen gratis a cambio de poder contar su caso."
+            "text": "En 48 horas. Los cinco primeros restaurantes lo tienen gratis, a cambio de poder contar su caso."
           }
         },
         {
@@ -143,7 +143,8 @@
     <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.css">
-    <link rel="stylesheet" href="assets/portada/portada.css?v=20261020-19">
+    <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-1">
+    <link rel="stylesheet" href="assets/portada/carta.css?v=20261227-1">
     <link rel="stylesheet" href="measurement-consent.min.css?v=min-df9e55090f7c045f">
     <script src="measurement-consent.min.js?v=min-df9e55090f7c045f" defer></script>
     <script src="discovery-events.min.js?v=min-df9e55090f7c045f" defer></script>
@@ -158,6 +159,7 @@
             <span class="marca__sub">Visibilidad en IA</span>
         </a>
         <div class="nav__enlaces">
+            <a href="#carta">Tu carta</a>
             <a href="#mapa">El mapa</a>
             <a href="#como">Cómo funciona</a>
             <a href="#precio">Precio</a>
@@ -214,6 +216,67 @@
 </header>
 
 <main id="contenido">
+
+<section class="seccion" id="carta">
+    <div class="contenedor carta">
+        <div class="carta__texto">
+            <span class="etiqueta etiqueta--osc">Empieza por la carta</span>
+            <h2 class="titulo">Tu carta en un PDF. <em>Tu carta, bien hecha.</em></h2>
+            <p class="entradilla">Un PDF se hace para imprimirlo. En el móvil hay que ampliarlo para leerlo, y si por dentro es una foto, no tiene texto. <strong>Los mismos platos y los mismos precios, escritos en tu web, se leen, se traducen y se encuentran.</strong></p>
+        </div>
+        <div class="carta__movil">
+            <div class="carta__vista" role="group" aria-label="Qué carta se ve">
+                <button type="button" data-vista="antes" aria-pressed="false">Como suele estar</button>
+                <button type="button" data-vista="despues" aria-pressed="true">Como la dejamos</button>
+            </div>
+            <div class="carta__marco"><div class="carta__pantalla">
+                <div class="carta__antes" aria-hidden="true"></div>
+                <div class="carta__despues cl" lang="es">
+                    <p class="cl__nombre">Tu restaurante</p>
+                    <p class="cl__sub">Arroces y marisco · Precios con IVA</p>
+                    <h4>Para empezar</h4>
+                    <ul>
+                        <li data-t="vegetal" data-p="6.5"><b>Patatas bravas</b><i>6,50 €</i><span>Patata frita, salsa picante y alioli</span></li>
+                        <li data-t="marisco" data-p="13"><b>Calamares fritos</b><i>13,00 €</i><span>A la andaluza, con limón</span></li>
+                        <li data-t="" data-p="8.5"><b>Esgarraet</b><i>8,50 €</i><span>Pimiento asado, bacalao y aceite de oliva</span></li>
+                    </ul>
+                    <h4>Arroces, por persona</h4>
+                    <ul>
+                        <li data-t="arroz" data-p="16"><b>Paella valenciana</b><i>16,00 €</i><span>Pollo, conejo, judía verde y garrofó</span></li>
+                        <li data-t="arroz marisco" data-p="18"><b>Arroz del senyoret</b><i>18,00 €</i><span>De marisco, con todo ya pelado</span></li>
+                        <li data-t="arroz vegetal" data-p="14"><b>Paella de verduras</b><i>14,00 €</i><span>Alcachofa, judías, pimiento y tomate</span></li>
+                    </ul>
+                    <h4>Postre</h4>
+                    <ul>
+                        <li data-t="vegetal" data-p="6.5"><b>Tarta de queso al horno</b><i>6,50 €</i><span>Casera, cremosa por dentro</span></li>
+                    </ul>
+                    <p class="cl__mas"><b>Carnes</b><i>6</i></p>
+                    <p class="cl__mas"><b>Pescados</b><i>6</i></p>
+                    <p class="cl__mas"><b>Bebidas y vinos</b><i>11</i></p>
+                </div>
+                <span class="carta__barra" aria-hidden="true"></span>
+            </div></div>
+            <p class="carta__ejemplo">Carta inventada para el ejemplo. Con la tuya usamos tus platos y tus precios.</p>
+        </div>
+        <div class="carta__mandos">
+            <span class="carta__rotulo">Cámbiala de idioma</span>
+            <div class="carta__fila">
+                <button class="carta__chip" type="button" data-idioma="es" aria-pressed="true">Español</button>
+                <button class="carta__chip" type="button" data-idioma="en" aria-pressed="false" lang="en">English</button>
+                <button class="carta__chip" type="button" data-idioma="it" aria-pressed="false" lang="it">Italiano</button>
+                <button class="carta__chip" type="button" data-idioma="fr" aria-pressed="false" lang="fr">Français</button>
+            </div>
+            <span class="carta__rotulo">Busca en ella lo que preguntaría un turista</span>
+            <div class="carta__preguntas">
+                <button class="carta__chip" type="button" data-pregunta="arroz" aria-pressed="false">¿Qué arroces hay por menos de 17 €?</button>
+                <button class="carta__chip" type="button" data-pregunta="vegetal" aria-pressed="false">¿Qué puedo pedir si soy vegetariano?</button>
+                <button class="carta__chip" type="button" data-pregunta="marisco" aria-pressed="false">¿Tenéis marisco?</button>
+            </div>
+            <p class="carta__respuesta" aria-live="polite">Toca una pregunta y mira la carta: si está escrito, se encuentra.</p>
+            <div class="carta__cierre"><a class="boton boton--tinta" href="auditoria/">Mira cómo está la tuya</a></div>
+        </div>
+    </div>
+</section>
 
 <section class="seccion seccion--papel" id="mapa">
     <div class="contenedor">
@@ -273,7 +336,7 @@
             <li class="paso aparece">
                 <span class="paso__num">3</span>
                 <h3>Recomienda a quien entiende</h3>
-                <p>Si tu web no se deja leer, tiene la carta en una foto o solo está en español, <strong>para esa pregunta no existes.</strong></p>
+                <p>Si tu web no se deja leer, tiene la carta en una foto o solo está en español, <strong>se lo pones difícil, y es más fácil que nombre a otro.</strong></p>
             </li>
             <li class="paso aparece">
                 <span class="paso__num">4</span>
@@ -288,14 +351,14 @@
     <div class="contenedor">
         <span class="etiqueta">El estudio</span>
         <h2 class="titulo titulo--claro">Hemos leído <em><span data-n="webs">2.795</span> webs</em> de restaurantes como las lee una IA.</h2>
-        <p class="entradilla entradilla--clara">Todas las webs de restaurantes que funcionan en la Comunitat Valenciana. Las leímos en <strong>octubre de 2026</strong>,
+        <p class="entradilla entradilla--clara">Webs de restaurantes de la Comunitat Valenciana que pudimos abrir. Las leímos en <strong>octubre de 2026</strong>,
             una a una, con las mismas comprobaciones y sin IA.</p>
         <div class="cifras">
-            <div class="cifra aparece"><b data-cuenta="65">65</b><span class="cifra__u">%</span><p>solo está en español</p></div>
-            <div class="cifra aparece"><b data-cuenta="67">67</b><span class="cifra__u">%</span><p>no tiene la carta en texto: una IA no lee una foto</p></div>
+            <div class="cifra aparece"><b>6</b><span class="cifra__u">de 10</span><p>solo están en español</p></div>
+            <div class="cifra aparece"><b>2</b><span class="cifra__u">de 3</span><p>no tienen una carta en texto que hayamos podido leer</p></div>
             <div class="cifra aparece"><b data-cuenta="45">45</b><span class="cifra__u">%</span><p>de las webs que figuran en los mapas no se pueden leer</p></div>
             <div class="cifra aparece"><b>1,8</b><span class="cifra__u">%</span><p>está en 5 idiomas o más</p></div>
-            <div class="cifra aparece"><b>3,7</b><span class="cifra__u">%</span><p>tiene lo básico completo</p></div>
+            <div class="cifra aparece"><b>3,7</b><span class="cifra__u">%</span><p>cumple todo lo básico que revisamos</p></div>
             <div class="cifra aparece"><b data-cuenta="57">57</b><span class="cifra__u">/100</span><p>es la nota media</p></div>
         </div>
     </div>
@@ -328,7 +391,7 @@
             <article class="bloque-r aparece">
                 <span class="bloque-r__num">04</span>
                 <h3>¿Te entiende en su idioma?</h3>
-                <p>Quien pregunta en inglés recibe páginas en inglés. Si tu web no lo tiene, la IA recomienda a otro.</p>
+                <p>Quien pregunta en inglés recibe páginas en inglés. Si tu web no las tiene, se lo pones difícil.</p>
                 <ul><li><strong>Inglés</strong>, el que más pesa</li><li>Italiano y francés</li><li>Neerlandés y alemán</li><li>Carta traducida</li></ul>
             </article>
         </div>
@@ -355,16 +418,15 @@
                 <a class="boton boton--linea-osc" href="auditoria/">Ver el mío</a>
             </article>
             <article class="plan plan--destacado aparece">
-                <span class="plan__sello">Promoción de lanzamiento</span>
+                <span class="plan__sello">Los cinco primeros, gratis</span>
                 <p class="plan__paso"><span>02</span>En 48 horas</p>
                 <h3>Análisis completo</h3>
-                <p class="plan__precio plan__precio--promo"><span class="visualmente-oculto">Antes 49 euros más IVA, ahora gratis.</span><span class="precio-promo" aria-hidden="true"><span class="tachado"><b>49&nbsp;€</b><small>+&nbsp;IVA</small></span><em class="plan__gratis">Gratis ahora</em></span>
-                    <small>Para los primeros restaurantes, a cambio de poder contar su caso</small></p>
+                <p class="plan__precio"><b>0 €</b><small>Para los cinco primeros restaurantes, a cambio de poder contar su caso. Después, 49 € + IVA, pago único.</small></p>
                 <ul>
                     <li>Cada problema, con su arreglo, quién lo hace y cómo comprobarlo</li>
                     <li>Lo que encuentra un turista cuando pregunta en su idioma</li>
-                    <li>Tu web con los arreglos aplicados y su nota nueva, medida igual que esta</li>
-                    <li>Tu zona y un plan por prioridades</li>
+                    <li>Lo que dicen de ti fuera de tu web: Google, TripAdvisor y TheFork, mirado a mano</li>
+                    <li>Un plan en orden: qué va primero y qué puede esperar</li>
                     <li>Un anexo técnico para quien te lleva la web</li>
                 </ul>
                 <p class="plan__nota">Te lo llevas aunque los arreglos los haga otra persona.</p>
@@ -372,11 +434,11 @@
             </article>
             <article class="plan plan--arreglos aparece">
                 <p class="plan__paso"><span>03</span>Cuando quieras</p>
-                <h3>Arreglos o web nueva</h3>
-                <p class="plan__precio"><b>A medida</b><small>Presupuesto cerrado, después del análisis</small></p>
+                <h3>Te lo arreglamos</h3>
+                <p class="plan__precio"><b>Desde 290 €</b><small>+ IVA. Precio cerrado por escrito antes de empezar. Web nueva, desde 900 € + IVA.</small></p>
                 <div class="antes-despues" aria-hidden="true"><span class="ad ad--antes"><i></i>Antes</span><span class="ad__flecha">→</span><span class="ad ad--despues"><i></i>Después</span></div>
                 <ol class="plan__pasos">
-                    <li><b>1</b><span>Aplicamos los arreglos del análisis en tu web, o te hacemos una nueva</span></li>
+                    <li><b>1</b><span>Horario igual en todas partes, carta en texto y en idiomas con su QR, y tu ficha de Google al día</span></li>
                     <li><b>2</b><span>Volvemos a medir a los 45 días</span></li>
                     <li><b>3</b><span>Ves el antes y el después, con las mismas reglas</span></li>
                 </ol>
@@ -402,7 +464,7 @@
             <details><summary>¿Y si no tengo web?</summary>
                 <p>Búscate igual en el mapa: te decimos lo que eso supone y qué haría falta. Si no apareces, mándanos tu local y lo añadimos.</p></details>
             <details><summary>¿Cuánto tarda el análisis completo?</summary>
-                <p>En 48 horas. Los primeros restaurantes lo tienen gratis a cambio de poder contar su caso.</p></details>
+                <p>En 48 horas. Los cinco primeros restaurantes lo tienen gratis, a cambio de poder contar su caso.</p></details>
             <details><summary>¿Puedo quitar mi restaurante del mapa?</summary>
                 <p>Sí. Escríbenos a <a href="mailto:francisco@studio32.es">francisco@studio32.es</a> y lo retiramos. También si ves un dato que no es correcto.</p></details>
         </div>
@@ -457,5 +519,6 @@
 
 <script src="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.js" defer></script>
 <script src="assets/portada/portada.js?v=20261020-12" defer></script>
+<script src="assets/portada/carta.js?v=20261227-1" defer></script>
 </body>
 </html>

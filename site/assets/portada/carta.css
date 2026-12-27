@@ -1,0 +1,72 @@
+/* Demostración «tu carta hoy / tu carta arreglada» de la portada. El local y los platos son inventados y se dice. */
+.carta { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "texto movil" "mandos movil"; grid-template-rows: auto 1fr; column-gap: 72px; }
+#carta { padding-top: 72px; }
+.carta__texto { grid-area: texto; }
+.carta__texto .entradilla { margin-bottom: 30px; }
+.carta__mandos { grid-area: mandos; max-width: 560px; }
+.carta__movil { grid-area: movil; justify-self: center; align-self: center; width: min(350px, 100%); }
+
+.carta__rotulo { display: block; font-size: 13px; font-weight: 600; color: var(--texto-2); margin: 0 0 10px; }
+.carta__fila { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.carta__chip { min-height: 44px; padding: 0 17px; border: 0; border-radius: 99px; cursor: pointer; font: 500 14.5px var(--sans); color: var(--texto);
+  background: var(--blanco); box-shadow: inset 0 0 0 1px rgba(28, 24, 18, .18); transition: background .2s, color .2s, box-shadow .2s; }
+.carta__chip:hover { box-shadow: inset 0 0 0 1.5px var(--oro-osc); }
+.carta__chip[aria-pressed="true"] { background: var(--tinta); color: var(--crema); box-shadow: none; }
+.carta button:focus-visible, .carta a:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.carta__preguntas { display: grid; gap: 8px; margin: 0 0 18px; }
+.carta__preguntas .carta__chip { border-radius: 16px; text-align: left; padding: 12px 18px; line-height: 1.35; }
+.carta__respuesta { min-height: 82px; margin: 0 0 24px; padding: 16px 20px; border-radius: 16px; background: rgba(201, 168, 106, .2); font-size: 15.5px; line-height: 1.55; color: var(--texto); }
+.carta__respuesta b { font-weight: 650; }
+.carta__cierre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+.carta__vista { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 16px; border-radius: 99px; background: rgba(28, 24, 18, .09); }
+.carta__vista button { min-height: 42px; border: 0; border-radius: 99px; cursor: pointer; font: 600 14px var(--sans); background: transparent; color: var(--texto-2); transition: background .2s, color .2s; }
+.carta__vista button[aria-pressed="true"] { background: var(--blanco); color: var(--texto); box-shadow: 0 2px 8px rgba(28, 24, 18, .14); }
+.carta__marco { padding: 9px; border-radius: 42px; background: var(--tinta); box-shadow: 0 0 0 1px rgba(28, 24, 18, .5), 0 36px 80px rgba(28, 24, 18, .28); }
+.carta__pantalla { --x: 0%; position: relative; height: 606px; border-radius: 34px; overflow: hidden; background: #fff; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.carta__pantalla.con-barra { cursor: ew-resize; }
+.carta__antes, .carta__despues { position: absolute; inset: 0; }
+.carta__despues { clip-path: inset(0 0 0 var(--x)); background: #fffdf9; padding: 20px 20px 0; color: #1c1812; }
+.carta__barra { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--oro); z-index: 3; pointer-events: none; }
+.carta__barra::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--oro); color: var(--negro); font: 700 17px/1 var(--sans); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.carta__pantalla:not(.con-barra) .carta__barra { display: none; }
+.carta__ejemplo { text-align: center; font-size: 13px; line-height: 1.5; color: var(--texto-2); margin: 16px 0 0; }
+
+/* carta arreglada */
+.cl__nombre { font-family: var(--serif); font-size: 23px; font-weight: 600; line-height: 1.1; margin: 0; }
+.cl__sub { font-size: 12.5px; color: #5d564b; margin: 5px 0 0; }
+.cl h4 { font: 700 11.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--oro-osc); margin: 13px 0 3px; }
+.cl ul { list-style: none; margin: 0; padding: 0; }
+.cl li { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; padding: 4px 9px; margin: 0 -9px; border-radius: 10px; transition: opacity .3s, background .3s; }
+.cl li b { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.cl li i { font-style: normal; font-weight: 600; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cl li span { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.35; color: #5d564b; }
+/* apartados plegados: están en la carta, aquí solo se nombran */
+.cl__mas { display: flex; justify-content: space-between; margin: 0; padding: 8px 0; border-top: 1px solid var(--linea); font-size: 14px; }
+.cl li + li { margin-top: 0; } .cl ul + .cl__mas { margin-top: 11px; }
+.cl__mas b { font-weight: 600; } .cl__mas i { font-style: normal; font-size: 13px; color: #5d564b; }
+.cl__mas i::after { content: " ›"; }
+.cl.filtrada li { opacity: .28; }
+.cl.filtrada li.si { opacity: 1; background: rgba(201, 168, 106, .28); }
+
+/* carta en PDF: una hoja A4 entera metida en el ancho de un móvil */
+.carta__antes { background: #55534f; }
+.pdf__barra { display: flex; justify-content: space-between; align-items: center; height: 46px; padding: 0 20px; background: #33312e; color: #e9e5dc; font-size: 12.5px; }
+.pdf__hoja { width: 830px; height: 1174px; overflow: hidden; transform: scale(.4); transform-origin: 0 0; padding: 62px 58px; background: #f3ead6; color: #3a2b1c; font-family: var(--serif);
+  background-image: radial-gradient(60% 40% at 80% 10%, rgba(160, 110, 50, .22), transparent), radial-gradient(50% 40% at 10% 90%, rgba(160, 110, 50, .2), transparent); }
+.pdf__hoja p { margin: 0; }
+.pdf__titulo { text-align: center; font-size: 58px; font-style: italic; border-bottom: 3px double #3a2b1c; padding-bottom: 20px; margin-bottom: 26px !important; }
+.pdf__cols { columns: 2; column-gap: 46px; }
+.pdf__cab { font-size: 23px; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 9px !important; color: #7a3b1d; break-after: avoid; }
+.pdf__plato { display: flex; justify-content: space-between; gap: 10px; font-size: 16.5px; line-height: 1.95; }
+.pdf__plato span:first-child { flex: 1; white-space: nowrap; overflow: hidden; }
+
+@media (max-width: 1080px) { .carta { column-gap: 40px; } }
+@media (max-width: 860px) {
+  .carta { grid-template-columns: minmax(0, 1fr); grid-template-areas: "texto" "movil" "mandos"; grid-template-rows: none; }
+  .carta__texto .entradilla { margin-bottom: 24px; }
+  .carta__mandos { max-width: none; margin-top: 30px; }
+  .carta__respuesta { min-height: 0; }
+  .carta__cierre .boton { width: 100%; }
+}
