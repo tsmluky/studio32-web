@@ -18,7 +18,7 @@
     s: { grupo: 5, corto: 'Sin web en los mapas', titulo: 'Para una IA, no tienes web',
       texto: 'En los mapas tu restaurante no tiene web. Cuando un turista pregunta, la IA busca webs: de ti solo sabe lo que diga tu ficha o alguna reseña, sin tu carta, tu horario ni tus idiomas.' },
     r: { grupo: 5, corto: 'Solo una red social o un portal', titulo: 'Tu web en los mapas es una red social',
-      texto: 'En los mapas, la web de tu restaurante es una red social o un portal. Una IA casi no puede leer Instagram o Facebook: no encuentra tu carta, tu horario ni tus idiomas.' },
+      texto: 'En los mapas, la web de tu restaurante es una red social o un portal. A una IA le cuesta mucho leer Instagram o Facebook: ahí no encuentra tu carta, tu horario ni tus idiomas.' },
     c: { grupo: 6, corto: 'Cadena o web compartida', titulo: 'Tu web es la de una cadena',
       texto: 'La web que figura en los mapas la comparten varios locales o es de una cadena. El índice mide restaurantes con web propia, así que no te hemos puesto nota.' },
     n: { grupo: 6, corto: 'Tipo pendiente de medir', titulo: 'Todavía no medimos este tipo de local',
@@ -41,7 +41,8 @@
     texto: 'Tu carta está en texto: una IA puede leer tus platos y precios.',
     pdf: 'Tu carta está en PDF: a muchas IA les cuesta leerla o no la leen.',
     imagen: 'Tu carta está en imagen: una IA no puede leer tus platos ni tus precios.',
-    no: 'No encontramos tu carta en la web: para una IA, no tienes carta.',
+    codigo: 'Tu carta está metida en el código de la página: se ve en pantalla, pero no está escrita como texto.',
+    no: 'No encontramos tu carta en la web.',
   };
   const VACIAS = new Set(['restaurante', 'restaurant', 'rest', 'bar', 'el', 'la', 'los', 'las', 'l', 'de', 'del', 'y', 'i', 'en']);
   const MOVIL = window.matchMedia('(max-width: 820px)');
@@ -57,6 +58,8 @@
   let filtroTipo = null;
   let tiposAbiertos = false;   // los botones de tipo, plegados de entrada        // al buscar tu local, el mapa enseña solo los de tu tipo
   let turno = 0;                // cada búsqueda nueva cancela la animación anterior
+  const VUELO = 2800;
+  let giro = 0, onda = 0;       // el giro lento al llegar y la zona que se abre
   let pendiente = null;         // restaurante pedido antes de que el mapa estuviera listo
 
   // ---------------------------------------------------------------- utilidades
@@ -173,7 +176,7 @@
     if (!MOVIL.matches) $('#q').focus({ preventScroll: true });
     history.replaceState(null, '', location.pathname);
     if (marcador) { marcador.remove(); marcador = null; }
-    if (mapaListo) { pintarZona(null); map.flyTo({ ...vistaInicial(), duration: 1600 }); }
+    if (mapaListo) { pintarZona(null); map.flyTo({ ...vistaInicial(), pitch: 0, bearing: 0, duration: 2000 }); }
     cartel('Toca cualquier punto o busca tu restaurante');
     ponerFiltro(null);
     panel.scrollTop = 0;
@@ -272,7 +275,7 @@
       </div>
       ${sinWeb ? `<section class="bloque">
         <h3 class="bloque__titulo">Por qué importa</h3>
-        <p class="bloque__texto">Cuando un turista le pregunta a una IA dónde comer, ella recomienda a quien puede leer: carta, horario, idiomas, dónde está. Sin una web propia compites en desventaja con ${vecinos}.</p>
+        <p class="bloque__texto">Cuando un turista le pregunta a una IA dónde comer, busca lo que puede leer: carta, horario, idiomas, dónde está. Sin una web propia compites en desventaja con ${vecinos}.</p>
       </section>` : ''}
       <section class="bloque">
         <h3 class="bloque__titulo">${sinWeb ? '¿Tienes web?' : '¿Es tu local?'}</h3>
@@ -341,7 +344,7 @@
         <h3 class="bloque__titulo">En qué idiomas te entiende</h3>
         <div class="idiomas">${IDIOMAS.map(([c, n]) => `<div class="idioma ${f.idiomas.includes(c) ? 'si' : 'no'}"><b>${c.toUpperCase()}</b><span>${n}</span></div>`).join('')}</div>
         <p class="bloque__texto bloque__texto--sep">${!f.idiomas.includes('en')
-          ? '<strong>Te falta el inglés, el idioma que más pesa:</strong> a quien pregunta en inglés, la IA le responde con páginas en inglés. Si no tienes, recomienda a otro.'
+          ? '<strong>Te falta el inglés, el idioma que más pesa:</strong> a quien pregunta en inglés, la IA le responde sobre todo con páginas en inglés. Si no tienes, se lo pones difícil.'
           : f.idiomas.length >= 6 ? 'Tu web habla los idiomas de los turistas que más vienen.'
             : `Tienes el inglés, que es lo que más pesa. El siguiente que te falta es el ${faltaUno(f.idiomas)}.`} ${esc(CARTA[f.carta] || '')}</p>
       </section>
@@ -373,7 +376,7 @@
       </div>
       <section class="bloque">
         <h3 class="bloque__titulo">Por qué importa</h3>
-        <p class="bloque__texto">Cuando un turista pregunta dónde comer, la IA lee las webs de los restaurantes para recomendar. Si la tuya no carga o lleva a otro sitio, para ella no tienes carta, ni horario, ni idiomas: recomienda a otro.</p>
+        <p class="bloque__texto">Cuando un turista pregunta dónde comer, la IA lee las webs de los restaurantes para recomendar. Si la tuya no carga o lleva a otro sitio, de tu web no saca carta, ni horario, ni idiomas, y es más fácil que nombre a otro.</p>
       </section>
       <section class="bloque">
         <h3 class="bloque__titulo">¿Tienes otra web?</h3>
@@ -608,6 +611,12 @@
       paint: { 'text-color': ['case', ['<=', ['get', 'g'], 4], '#3b352c', '#8a7f6d'],
         'text-halo-color': 'rgba(247,244,238,.95)', 'text-halo-width': 1.4 } });
 
+    const suelo = map.getStyle().layers.find((l) => l['source-layer'] === 'building');
+    if (suelo) map.addLayer({ id: 'edificios', type: 'fill-extrusion', source: suelo.source, 'source-layer': 'building', minzoom: 13.5, paint: {
+      'fill-extrusion-color': '#e2d8c6', 'fill-extrusion-opacity': .62,
+      'fill-extrusion-height': z(13.5, 0, 15, ['coalesce', ['get', 'render_height'], 6]), 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0] } }, 'zona-relleno');
+    entrada();
+
     const capasPunto = ['p-medidos', 'p-sinleer', 'p-otros'];
     capasPunto.forEach((capa) => {
       map.on('mouseenter', capa, () => { map.getCanvas().style.cursor = 'pointer'; });
@@ -620,6 +629,20 @@
       const e = porId.get(hit.properties.id);
       if (e) abrirVentana(e, hit.geometry.coordinates);
     });
+  }
+
+  // al abrir, los locales se encienden por capas: primero todos, después los que una IA puede leer
+  function entrada() {
+    if (QUIETO.matches) return;
+    ['p-otros', 'p-sinleer', 'p-medidos'].forEach((capa, i) => {
+      const props = capa === 'p-otros' ? ['circle-opacity'] : ['circle-opacity', 'circle-stroke-opacity'];
+      props.forEach((p) => {
+        const fin = map.getPaintProperty(capa, p) ?? 1;
+        map.setPaintProperty(capa, p + '-transition', { duration: 0 }); map.setPaintProperty(capa, p, 0);
+        setTimeout(() => { map.setPaintProperty(capa, p + '-transition', { duration: 900 }); map.setPaintProperty(capa, p, fin); }, 250 + i * 650);
+      });
+    });
+    if (!pendiente && !marcador) { const v = vistaInicial(); map.jumpTo({ ...v, zoom: v.zoom - .5 }); map.easeTo({ ...v, duration: 2600, easing: (t) => 1 - Math.pow(1 - t, 3) }); }
   }
 
   function abrirVentana(e, coords) {
@@ -642,9 +665,13 @@
     const dLat = r / 111320, dLon = r / (111320 * Math.cos(f.lat * Math.PI / 180));
     const ley = $('#leyenda');
     const derecha = !MOVIL.matches && ley && !ley.classList.contains('plegada') ? Math.min(ley.offsetWidth + 24, 300) : 24;
-    map.fitBounds([[f.lon - dLon, f.lat - dLat], [f.lon + dLon, f.lat + dLat]], {
-      padding: MOVIL.matches ? { top: 46, bottom: 30, left: 16, right: 16 } : { top: 70, bottom: 40, left: 40, right: derecha },
-      duration: QUIETO.matches ? 0 : 2400, essential: true, maxZoom: 16 });
+    const cam = map.cameraForBounds([[f.lon - dLon, f.lat - dLat], [f.lon + dLon, f.lat + dLat]], {
+      padding: MOVIL.matches ? { top: 46, bottom: 30, left: 16, right: 16 } : { top: 70, bottom: 40, left: 40, right: derecha }, maxZoom: 16 });
+    // llega inclinado, como quien aterriza en su calle, y da un giro corto alrededor del local
+    if (QUIETO.matches || !cam) { if (cam) map.jumpTo(cam); return; }
+    map.flyTo({ ...cam, zoom: cam.zoom + .25, pitch: 48, bearing: -16, duration: VUELO, curve: 1.5, essential: true });
+    clearTimeout(giro);
+    giro = setTimeout(() => { if (mapaListo && !map.isMoving()) map.easeTo({ bearing: 14, duration: 9000, easing: (t) => t * (2 - t), essential: true }); }, VUELO + 300);
   }
 
   function ponerMarcador(f) {
@@ -663,11 +690,22 @@
   function pintarZona(f) {
     if (!mapaListo) return;
     const src = map.getSource('zona');
-    if (!f || !f.zona) { src.setData({ type: 'FeatureCollection', features: [] }); return; }
-    const r = f.zona.radio_m, n = 72, anillo = [];
-    const dLat = r / 111320, dLon = r / (111320 * Math.cos(f.lat * Math.PI / 180));
-    for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; anillo.push([f.lon + dLon * Math.cos(a), f.lat + dLat * Math.sin(a)]); }
-    src.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [anillo] }, properties: {} }] });
+    if (!f || !f.zona) { cancelAnimationFrame(onda); clearTimeout(giro); src.setData({ type: 'FeatureCollection', features: [] }); return; }
+    const circulo = (r) => {
+      const n = 72, anillo = [], dLat = r / 111320, dLon = r / (111320 * Math.cos(f.lat * Math.PI / 180));
+      for (let i = 0; i <= n; i++) { const a = (i / n) * 2 * Math.PI; anillo.push([f.lon + dLon * Math.cos(a), f.lat + dLat * Math.sin(a)]); }
+      src.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [anillo] }, properties: {} }] });
+    };
+    cancelAnimationFrame(onda);
+    if (QUIETO.matches) { circulo(f.zona.radio_m); return; }
+    src.setData({ type: 'FeatureCollection', features: [] });
+    const t0 = performance.now() + VUELO * .72;                      // se abre mientras la cámara termina de llegar
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / 1300);
+      if (k > 0) circulo(Math.max(1, f.zona.radio_m * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) onda = requestAnimationFrame(paso);
+    };
+    onda = requestAnimationFrame(paso);
   }
 
   function plegarLeyenda(si) {

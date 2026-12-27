@@ -142,8 +142,8 @@
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f7f4ee'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='18' fill='%238a6421'>32</text></svg>">
     <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.css">
-    <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-1">
+    <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-2">
+    <link rel="stylesheet" href="assets/portada/noche.css?v=20261227-2">
     <link rel="stylesheet" href="assets/portada/carta.css?v=20261227-1">
     <link rel="stylesheet" href="measurement-consent.min.css?v=min-df9e55090f7c045f">
     <script src="measurement-consent.min.js?v=min-df9e55090f7c045f" defer></script>
@@ -189,28 +189,23 @@
             </ul>
         </div>
 
-        <figure class="ventana" aria-label="Vista del mapa del Índice Studio32">
-            <a class="ventana__enlace" href="auditoria/" aria-label="Abrir el mapa"></a>
-            <div class="ventana__barra">
-                <span class="ventana__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="ventana__url">studio32.es/auditoria</span>
+        <figure class="ventana noche" data-ciudades="assets/portada/ciudades.json?v=20261227-2" aria-label="Cuántos restaurantes de cada ciudad puede leer bien una IA">
+            <a class="ventana__enlace" href="auditoria/" aria-label="Abrir el mapa y buscar tu restaurante"></a>
+            <div class="noche__mapa" aria-hidden="true">
+                <img class="ve" data-c="valencia" src="assets/portada/ciudades/valencia.webp" width="1200" height="1200" alt="" fetchpriority="high">
+                <canvas></canvas>
+                <p class="noche__pregunta"><span>Where can I eat a good paella in Valencia?</span></p>
+                <p class="noche__cuenta"><span class="noche__lugar">València</span><b>100</b><span class="noche__frase">en inglés y con la carta escrita en texto</span></p>
             </div>
-            <div class="ventana__mapa" id="mapa-hero" aria-hidden="true">
-                <img class="ventana__imagen" src="assets/portada/mapa-hero.webp" width="900" height="1140" alt="" fetchpriority="high">
-            </div>
-            <div class="ventana__ficha" id="ficha-hero" aria-live="polite">
-                <span class="ventana__etiqueta" id="hero-lugar">València</span>
-                <p class="ventana__dato"><b id="hero-n">3.039</b> restaurantes en el mapa</p>
-                <ul class="ventana__tramos" id="hero-tramos">
-                    <li><i class="t3"></i><span>Muy bien preparada</span><span>37</span></li>
-                    <li><i class="t2"></i><span>Bien preparada</span><span>221</span></li>
-                    <li><i class="t1"></i><span>Mejorable</span><span>301</span></li>
-                    <li><i class="t0"></i><span>Con mucho margen</span><span>147</span></li>
-                    <li><i class="sin-leer"></i><span>La IA no puede leer su web</span><span>694</span></li>
-                </ul>
-            </div>
-            <figcaption class="ventana__pie"><span>Cada punto, un restaurante. El color, cómo lo lee una IA.</span>
-                <span class="ventana__abrir">Abrir el mapa →</span></figcaption>
+            <ol class="noche__pasos">
+                <li class="va"><b>3.039</b><span>restaurantes en los mapas</span></li>
+                <li class="va"><b>1.400</b><span>con web propia</span></li>
+                <li class="va"><b>706</b><span>la web funciona</span></li>
+                <li class="va"><b>258</b><span>también en inglés</span></li>
+                <li class="va"><b>100</b><span>y carta en texto</span></li>
+            </ol>
+            <figcaption class="ventana__pie"><span>Datos: Overture Maps y © OpenStreetMap. Mapa: OpenFreeMap © OpenMapTiles.</span>
+                <span class="ventana__abrir">Buscar el mío →</span></figcaption>
         </figure>
     </div>
 </header>
@@ -517,8 +512,8 @@
     <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32 2.0, medido en octubre de 2026. Los datos del mapa se ofrecen bajo la licencia ODbL.</p>
 </footer>
 
-<script src="assets/vendor/maplibre-gl-4.7.1/maplibre-gl.js" defer></script>
-<script src="assets/portada/portada.js?v=20261020-12" defer></script>
+<script src="assets/portada/portada.js?v=20261227-2" defer></script>
+<script src="assets/portada/noche.js?v=20261227-2" defer></script>
 <script src="assets/portada/carta.js?v=20261227-1" defer></script>
 </body>
 </html>
