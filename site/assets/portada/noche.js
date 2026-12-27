@@ -91,7 +91,7 @@
     pasos.forEach((li, k) => { li.querySelector('b').textContent = miles(s.n[k]); });
     const vieja = mapa.querySelector('img.ve');
     if (!vieja || vieja.dataset.c !== s.fondo) {
-      const im = new Image(); im.alt = ''; im.dataset.c = s.fondo; im.src = `assets/portada/ciudades/${s.fondo}.webp`;
+      const im = new Image(); im.alt = ''; im.dataset.c = s.fondo; im.src = `${caja.dataset.fondos || 'assets/portada/ciudades/'}${s.fondo}.webp`;
       im.decode().catch(() => {}).then(() => { mapa.insertBefore(im, lienzo); requestAnimationFrame(() => { im.classList.add('ve'); if (vieja) { vieja.classList.remove('ve'); setTimeout(() => vieja.remove(), 1200); } }); });
     }
     colocar(); inicio = performance.now();
@@ -107,6 +107,7 @@
 
   async function arrancar() {
     try { ciudades = await (await fetch(caja.dataset.ciudades)).json(); } catch { return; }
+    if (caja.dataset.solo) ciudades = ciudades.filter((x) => x.fondo === caja.dataset.solo);   // página de una ciudad
     medir(); ciudad(0);
     if (QUIETO) { const fijo = 1e6; pintar(fijo); window.addEventListener('resize', () => { medir(); pintar(fijo); }); return; }
     window.addEventListener('resize', medir);

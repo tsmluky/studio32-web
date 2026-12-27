@@ -1,6 +1,6 @@
 # Estado actual · studio32-web
 
-Actualizado: **2026-10-20**. Estado canónico; histórico en DECISIONS.md.
+Actualizado: **2026-12-27**. Estado canónico; histórico en DECISIONS.md.
 
 ## Producto y publicación
 
@@ -13,6 +13,12 @@ Netlify está retirado: tres proyectos desactivados y builds de `studio-32`
 detenidos. El apex redirige en Cloudflare sin origen Netlify. `netlify.toml`
 mantiene `ignore = "exit 0"` como guarda ante una reactivación accidental.
 Ver `docs/seo/INFRASTRUCTURE.md`.
+
+## Último avance · 27/12/2026
+
+Publicado en `main`: PR #28 (portada y demostración de la carta), PR #29 (mapa de noche en la portada, vuelo en 3D en `auditoria/`)
+y la edición 2.1 del índice (diciembre de 2026, 2.741 webs) con nueve páginas nuevas: `indice/`, cinco ciudades, `guias/` y dos guías.
+Las genera `_plantillas/generar-indice.py`; las cifras llevan `data-c`. Controles: `bash _plantillas/comprobar.sh <python>`.
 
 ## Cambio de producto · 20/10/2026 (rama `auditoria-mapa`)
 
