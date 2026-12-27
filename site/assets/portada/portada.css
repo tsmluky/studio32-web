@@ -408,3 +408,6 @@ img, svg { display: block; }
   .measurement-actions { gap: 8px !important; margin-top: 8px !important; }
   .measurement-actions button { padding: 9px 10px !important; font-size: 13px !important; min-height: 0 !important; }
 }
+
+/* en el escritorio el aviso va a la derecha: a la izquierda tapaba el buscador del hero */
+@media (min-width: 1000px) { .measurement-panel { inset: auto 20px 20px auto !important; width: 440px !important; padding: 16px 20px !important; } }

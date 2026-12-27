@@ -463,13 +463,13 @@
       <ul class="oferta__lista">
         <li>Cada problema, con su arreglo, quién lo hace y cómo comprobar que está resuelto</li>
         <li>Lo que encuentra un turista cuando pregunta en su idioma</li>
-        <li>Tu web con los arreglos aplicados y su nota nueva, medida igual que esta</li>
-        <li>Tu zona y un plan por prioridades</li>
+        <li>Lo que dicen de ti fuera de tu web: Google, TripAdvisor y TheFork, mirado a mano</li>
+        <li>Un plan en orden: qué va primero y qué puede esperar</li>
         <li>Un anexo técnico para quien te lleva la web</li>
       </ul>
-      <span class="promo">Promoción de lanzamiento</span>
-      <div class="precio"><span class="visualmente-oculto">Antes 49 euros más IVA, ahora gratis.</span><span class="precio-promo" aria-hidden="true"><span class="tachado"><b>49&nbsp;€</b><small>+&nbsp;IVA</small></span><em class="gratis-ahora">Gratis ahora</em></span></div>
-      <p class="precio__nota"><strong>Gratis para los primeros restaurantes</strong>, a cambio de poder contar su caso. Lo tienes en 48 horas.</p>
+      <span class="promo">Los cinco primeros, gratis</span>
+      <div class="precio"><b>0 €</b></div>
+      <p class="precio__nota"><strong>Para los cinco primeros restaurantes</strong>, a cambio de poder contar su caso. Después, 49 € + IVA, pago único. Lo tienes en 48 horas.</p>
       <div class="oferta__botones">
         <a class="boton boton--oro boton--ancho" href="${wa(texto)}" target="_blank" rel="noopener">Pedir el análisis por WhatsApp</a>
         <a class="boton boton--linea boton--ancho" href="mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Análisis completo · ' + f.nombre)}&body=${encodeURIComponent(texto)}">Escribir por correo</a>
