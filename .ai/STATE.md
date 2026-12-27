@@ -234,3 +234,15 @@ efectiva y demanda. No confundir solicitud/sitemap con indexación ni QA con
 captación. Registro comercial: copiar plantilla a un lugar privado antes de usar.
 Revisiones 01/11, 01/12 y 31/12/2026; no son automatizaciones programadas.
 Seguimiento: `docs/seo/MEASUREMENT.md`, `BACKLOG.md`, `EXPERIMENTS.md`, `QA.md`.
+
+## 27/12/2026 noche · servicios, ediciones del índice y webs de ejemplo
+
+Con el sí expreso de Francisco (27/12, «avanza con todo»). `/servicios/`, `/informe/`, `/indice/` con «lo que ha
+cambiado», condiciones y privacidad ampliadas, aviso guiado si el agente de WhatsApp no responde.
+Cuatro webs de ejemplo con **fotos reales** (`site/ejemplo/`): La Muestra (generada por
+`_plantillas/generar-ejemplo.py`), Rescoldo, L'Arrossar y Bar Tereseta (HTML propio, se editan a mano).
+Fotos: `Visibilidad-IA/herramientas/fotos_ejemplo.py` (descarga y créditos) y `fotos_web.py` (recorte y webp).
+Las de la Albufera y la tortilla son CC BY-SA: su línea de créditos no se quita.
+Garantía (no se cobra si no hay nada útil que arreglar) y descuento de los 49 € si encargan el arreglo:
+aprobados por Francisco; están en portada, servicios, condiciones §4 y llms.txt. Si cambia uno, cambian los cuatro.
+Regla: comida y locales, nunca imágenes generadas por código.

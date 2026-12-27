@@ -326,7 +326,7 @@ PAGINA = """<!DOCTYPE html>
                 <span class="logo-sub">Digital Systems</span>
             </a>
             <div class="nav-right">
-                <a href="#demo" class="nav-link">Pruébalo</a>
+                <a href="#demo" class="nav-link">Míralo</a>
                 <a href="#hace" class="nav-link">Qué hace</a>
                 <a href="#faq" class="nav-link">Preguntas</a>
                 <a href="../agente-whatsapp/#tarifas" class="nav-link">Tarifas</a>
@@ -344,7 +344,7 @@ PAGINA = """<!DOCTYPE html>
             <h1>{h1_a}<br><em>{h1_em}</em><br>{h1_b}</h1>
             <p class="vertical-entrada">{entrada}</p>
             <div class="hero-actions">
-                <a href="#demo" class="hero-cta">Hablar con el agente</a>
+                <a href="#demo" class="hero-cta">Ver una conversación</a>
                 <a href="https://wa.me/34694293166?text={wa}" target="_blank" rel="noopener" class="hero-link">Pedir
                     presupuesto</a>
             </div>
@@ -368,10 +368,9 @@ PAGINA = """<!DOCTYPE html>
         <section class="section" id="demo">
             <div class="container">
                 <div class="verticals-header">
-                    <p class="section-label">[ PRUÉBALO AQUÍ ]</p>
+                    <p class="section-label">[ MÍRALO AQUÍ ]</p>
                     <h2 class="headline-med">No te lo contamos.<br>Te lo <em>enseñamos</em>.</h2>
-                    <p>Esto no es un vídeo ni una captura. Escribe como lo haría un cliente tuyo y mira en el panel
-                        lo que vería el negocio: la conversación entrando, la cita creándose y el momento en que una
+                    <p>Una conversación de ejemplo, con datos inventados. A un lado, lo que ve tu cliente. Al otro, lo que ve tu equipo en el panel: la conversación entrando, la cita creándose y el momento en que una
                         persona toma el relevo.</p>
                 </div>
                 <div class="live-demo" data-live-demo="{sector}"></div>
@@ -450,7 +449,7 @@ PAGINA = """<!DOCTYPE html>
                 </nav>
                 <nav class="footer-col" aria-label="El agente">
                     <p class="footer-col-titulo">El agente</p>
-                    <a href="../agente-whatsapp/#control">Probar el agente</a>
+                    <a href="../agente-whatsapp/#control">Ver el agente</a>
                     <a href="../panel-de-control/">El panel de control</a>
                     <a href="../precio-agente-whatsapp/">Cuánto cuesta</a>
                     <a href="../agente-whatsapp/#process">Implantación</a>
