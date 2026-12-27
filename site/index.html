@@ -69,6 +69,22 @@
       }
     },
     {
+      "@type": "Service",
+      "name": "Arreglos de la web para que la lean las IA",
+      "provider": { "@id": "https://www.studio32.es/#organizacion" },
+      "areaServed": "Comunitat Valenciana",
+      "serviceType": "Carta en texto, idiomas y datos de la web",
+      "offers": { "@type": "Offer", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "290", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } }
+    },
+    {
+      "@type": "Service",
+      "name": "Web nueva para restaurante",
+      "provider": { "@id": "https://www.studio32.es/#organizacion" },
+      "areaServed": "Comunitat Valenciana",
+      "serviceType": "Diseño web para restaurantes",
+      "offers": { "@type": "Offer", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "900", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -84,7 +100,7 @@
           "name": "¿De dónde salen los datos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Los restaurantes, de Overture Maps y OpenStreetMap, que son datos abiertos. Las notas, de leer cada web con nuestro lector en octubre de 2026: sin IA, siguiendo las mismas 24 comprobaciones y respetando su robots.txt. Cada resultado guarda su prueba."
+            "text": "Los restaurantes, de Overture Maps y OpenStreetMap, que son datos abiertos. Las notas, de leer cada web con nuestro lector en diciembre de 2026: sin IA, siguiendo las mismas 24 comprobaciones y respetando su robots.txt. Cada resultado guarda su prueba."
           }
         },
         {
@@ -143,7 +159,8 @@
     <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-2">
-    <link rel="stylesheet" href="assets/portada/noche.css?v=20261227-2">
+    <link rel="stylesheet" href="assets/portada/noche.css?v=20261227-3">
+    <link rel="stylesheet" href="assets/portada/indice.css?v=20261227-3">
     <link rel="stylesheet" href="assets/portada/carta.css?v=20261227-1">
     <link rel="stylesheet" href="measurement-consent.min.css?v=min-df9e55090f7c045f">
     <script src="measurement-consent.min.js?v=min-df9e55090f7c045f" defer></script>
@@ -161,7 +178,8 @@
         <div class="nav__enlaces">
             <a href="#carta">Tu carta</a>
             <a href="#mapa">El mapa</a>
-            <a href="#como">Cómo funciona</a>
+            <a href="indice/">El índice</a>
+            <a href="guias/">Guías</a>
             <a href="#precio">Precio</a>
             <a href="#preguntas">Preguntas</a>
         </div>
@@ -185,24 +203,24 @@
             <ul class="hero__puntos">
                 <li>Gratis y al momento</li>
                 <li>Sin registrarte</li>
-                <li>Datos de octubre de 2026</li>
+                <li>Datos de diciembre de 2026</li>
             </ul>
         </div>
 
-        <figure class="ventana noche" data-ciudades="assets/portada/ciudades.json?v=20261227-2" aria-label="Cuántos restaurantes de cada ciudad puede leer bien una IA">
+        <figure class="ventana noche" data-ciudades="assets/portada/ciudades.json?v=20261227-4" data-fondos="assets/portada/ciudades/" aria-label="Cuántos restaurantes de cada ciudad puede leer bien una IA">
             <a class="ventana__enlace" href="auditoria/" aria-label="Abrir el mapa y buscar tu restaurante"></a>
             <div class="noche__mapa" aria-hidden="true">
                 <img class="ve" data-c="valencia" src="assets/portada/ciudades/valencia.webp" width="1200" height="1200" alt="" fetchpriority="high">
                 <canvas></canvas>
                 <p class="noche__pregunta"><span>Where can I eat a good paella in Valencia?</span></p>
-                <p class="noche__cuenta"><span class="noche__lugar">València</span><b>100</b><span class="noche__frase">en inglés y con la carta escrita en texto</span></p>
+                <p class="noche__cuenta"><span class="noche__lugar">València</span><b>108</b><span class="noche__frase">en inglés y con la carta escrita en texto</span></p>
             </div>
             <ol class="noche__pasos">
-                <li class="va"><b>3.039</b><span>restaurantes en los mapas</span></li>
-                <li class="va"><b>1.400</b><span>con web propia</span></li>
-                <li class="va"><b>706</b><span>la web funciona</span></li>
-                <li class="va"><b>258</b><span>también en inglés</span></li>
-                <li class="va"><b>100</b><span>y carta en texto</span></li>
+                <li class="va"><b>3.038</b><span>restaurantes en los mapas</span></li>
+                <li class="va"><b>1.399</b><span>con web propia</span></li>
+                <li class="va"><b>687</b><span>la web funciona</span></li>
+                <li class="va"><b>259</b><span>también en inglés</span></li>
+                <li class="va"><b>108</b><span>y carta en texto</span></li>
             </ol>
             <figcaption class="ventana__pie"><span>Datos: Overture Maps y © OpenStreetMap. Mapa: OpenFreeMap © OpenMapTiles.</span>
                 <span class="ventana__abrir">Buscar el mío →</span></figcaption>
@@ -305,7 +323,7 @@
                 <button class="demo__cargar" type="button" id="demo-cargar">
                     <span class="demo__cargar-icono" aria-hidden="true"></span>
                     <b>Abrir el mapa aquí</b>
-                    <small>17.197 restaurantes de la Comunitat Valenciana</small>
+                    <small><span data-c="mapas">17.241</span> restaurantes de la Comunitat Valenciana</small>
                 </button>
             </div>
         </div>
@@ -345,16 +363,29 @@
 <section class="seccion seccion--oscura" id="estudio">
     <div class="contenedor">
         <span class="etiqueta">El estudio</span>
-        <h2 class="titulo titulo--claro">Hemos leído <em><span data-n="webs">2.795</span> webs</em> de restaurantes como las lee una IA.</h2>
-        <p class="entradilla entradilla--clara">Webs de restaurantes de la Comunitat Valenciana que pudimos abrir. Las leímos en <strong>octubre de 2026</strong>,
+        <h2 class="titulo titulo--claro">Hemos leído <em><span data-c="webs">2.741</span> webs</em> de restaurantes como las lee una IA.</h2>
+        <p class="entradilla entradilla--clara">Webs de restaurantes de la Comunitat Valenciana que pudimos abrir. Las leímos en <strong>diciembre de 2026</strong>,
             una a una, con las mismas comprobaciones y sin IA.</p>
         <div class="cifras">
             <div class="cifra aparece"><b>6</b><span class="cifra__u">de 10</span><p>solo están en español</p></div>
             <div class="cifra aparece"><b>2</b><span class="cifra__u">de 3</span><p>no tienen una carta en texto que hayamos podido leer</p></div>
-            <div class="cifra aparece"><b data-cuenta="45">45</b><span class="cifra__u">%</span><p>de las webs que figuran en los mapas no se pueden leer</p></div>
-            <div class="cifra aparece"><b>1,8</b><span class="cifra__u">%</span><p>está en 5 idiomas o más</p></div>
-            <div class="cifra aparece"><b>3,7</b><span class="cifra__u">%</span><p>cumple todo lo básico que revisamos</p></div>
-            <div class="cifra aparece"><b data-cuenta="57">57</b><span class="cifra__u">/100</span><p>es la nota media</p></div>
+            <div class="cifra aparece"><b data-c="ilegibles">53</b><span class="cifra__u">%</span><p>de las webs que figuran en los mapas no las pudimos leer</p></div>
+            <div class="cifra aparece"><b data-c="cinco">2,4</b><span class="cifra__u">%</span><p>está en 5 idiomas o más</p></div>
+            <div class="cifra aparece"><b data-c="en_carta">367</b><span class="cifra__u">webs</span><p>están en inglés y tienen la carta en texto, en toda la Comunitat</p></div>
+            <div class="cifra aparece"><b data-c="media">58</b><span class="cifra__u">/100</span><p>es la nota media</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion seccion--papel" id="ciudades">
+    <div class="contenedor">
+        <span class="etiqueta etiqueta--osc">Por ciudad</span>
+        <h2 class="titulo">¿Cómo está <em>tu ciudad?</em></h2>
+        <div class="ciudades-i ciudades-i--tres"><!-- ciudades:inicio --><a class="ciudad-i" href="indice/valencia/"><b>València</b><span>108 de 3.038 restaurantes, en inglés y con la carta en texto</span></a><a class="ciudad-i" href="indice/alicante/"><b>Alicante</b><span>27 de 1.147 restaurantes, en inglés y con la carta en texto</span></a><a class="ciudad-i" href="indice/benidorm/"><b>Benidorm</b><span>15 de 658 restaurantes, en inglés y con la carta en texto</span></a><a class="ciudad-i" href="indice/denia/"><b>Dénia</b><span>16 de 426 restaurantes, en inglés y con la carta en texto</span></a><a class="ciudad-i" href="indice/castellon/"><b>Castelló</b><span>5 de 417 restaurantes, en inglés y con la carta en texto</span></a><!-- ciudades:fin --><a class="ciudad-i ciudad-i--osc" href="indice/"><b>El informe completo</b><span>Todas las localidades y lo que más falta</span></a></div>
+        <h2 class="titulo titulo--menor">Y si quieres empezar <em>por tu cuenta:</em></h2>
+        <div class="ciudades-i">
+            <a class="ciudad-i" href="guias/restaurante-en-chatgpt/"><b>Cómo aparecer en ChatGPT si tienes un restaurante</b><span>Siete pasos en orden. Cada uno se comprueba con el móvil en un minuto.</span></a>
+            <a class="ciudad-i" href="guias/carta-pdf-o-texto/"><b>Carta en PDF, en foto o en texto</b><span>Qué pasa con cada una y cómo cambiarla sin perder tu estilo.</span></a>
         </div>
     </div>
 </section>
@@ -451,7 +482,7 @@
             <details><summary>¿Me ponéis el primero en ChatGPT?</summary>
                 <p>No, y desconfía de quien te lo prometa: nadie controla a quién recomienda una IA. Lo que sí se puede medir y mejorar es lo que depende de ti, que tu web se deje leer y entender. Medimos antes y después.</p></details>
             <details><summary>¿De dónde salen los datos?</summary>
-                <p>Los restaurantes, de Overture Maps y OpenStreetMap, que son datos abiertos. Las notas, de leer cada web con nuestro lector en octubre de 2026: sin IA, siguiendo las mismas 24 comprobaciones y respetando su robots.txt. Cada resultado guarda su prueba. Todo el detalle, en la <a href="metodologia/">metodología</a>.</p></details>
+                <p>Los restaurantes, de Overture Maps y OpenStreetMap, que son datos abiertos. Las notas, de leer cada web con nuestro lector en diciembre de 2026: sin IA, siguiendo las mismas 24 comprobaciones y respetando su robots.txt. Cada resultado guarda su prueba. Todo el detalle, en la <a href="metodologia/">metodología</a>.</p></details>
             <details><summary>¿La nota dice si mi restaurante es bueno?</summary>
                 <p>No. Mide lo bien que una IA puede leer tu web, no tu cocina ni tu servicio. Hay restaurantes buenísimos con una web que una máquina no entiende: justo esos son los que más tienen que ganar.</p></details>
             <details><summary>¿Tengo que cambiar mi web o su diseño?</summary>
@@ -491,16 +522,17 @@
             <p class="pie__titulo">Studio32</p>
             <a href="auditoria/">Mapa del Índice</a>
             <a href="#mapa">Probar el mapa</a>
+            <a href="indice/">Informe del índice</a>
+            <a href="guias/">Guías para restaurantes</a>
             <a href="metodologia/">Metodología y datos</a>
             <a href="#precio">Precio</a>
-            <a href="#preguntas">Preguntas</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Otros servicios</p>
             <a href="agente-whatsapp/">Agente de WhatsApp con IA</a>
             <a href="agente-whatsapp-restaurantes/">Agente de WhatsApp para restaurantes</a>
             <a href="agente-whatsapp-servicios-locales/">Agente de WhatsApp para negocios locales</a>
-            <a href="recursos/">Recursos</a>
+            <a href="recursos/">Recursos de recepción</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Legal</p>
@@ -509,11 +541,11 @@
             <a href="legal/condiciones">Condiciones</a>
         </div>
     </div>
-    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32 2.0, medido en octubre de 2026. Los datos del mapa se ofrecen bajo la licencia ODbL.</p>
+    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, medido en diciembre de 2026. Los datos del mapa se ofrecen bajo la licencia ODbL.</p>
 </footer>
 
 <script src="assets/portada/portada.js?v=20261227-2" defer></script>
-<script src="assets/portada/noche.js?v=20261227-2" defer></script>
+<script src="assets/portada/noche.js?v=20261227-3" defer></script>
 <script src="assets/portada/carta.js?v=20261227-1" defer></script>
 </body>
 </html>

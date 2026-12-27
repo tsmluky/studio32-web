@@ -16,7 +16,7 @@
     <meta name="theme-color" content="#0c0a08">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f7f4ee'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='18' fill='%238a6421'>32</text></svg>">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Studio32","item":"https://www.studio32.es/"},{"@type":"ListItem","position":2,"name":"Metodología y datos","item":"https://www.studio32.es/metodologia/"}]},{"@type":"Dataset","name":"Índice Studio32 de lectura por IA · restaurantes de la Comunitat Valenciana","description":"Restaurantes de la Comunitat Valenciana con su tramo de lectura por IA de su web (acceso, identidad, contenido e idiomas), medido en octubre de 2026.","url":"https://www.studio32.es/metodologia/","creator":{"@type":"Organization","name":"Studio32","url":"https://www.studio32.es/"},"license":"https://opendatacommons.org/licenses/odbl/1-0/","spatialCoverage":"Comunitat Valenciana, España","temporalCoverage":"2026-10","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://www.studio32.es/auditoria/datos/puntos.json"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Studio32","item":"https://www.studio32.es/"},{"@type":"ListItem","position":2,"name":"Metodología y datos","item":"https://www.studio32.es/metodologia/"}]},{"@type":"Dataset","name":"Índice Studio32 de lectura por IA · restaurantes de la Comunitat Valenciana","description":"Restaurantes de la Comunitat Valenciana con su tramo de lectura por IA de su web (acceso, identidad, contenido e idiomas), medido en diciembre de 2026.","url":"https://www.studio32.es/metodologia/","creator":{"@type":"Organization","name":"Studio32","url":"https://www.studio32.es/"},"license":"https://opendatacommons.org/licenses/odbl/1-0/","spatialCoverage":"Comunitat Valenciana, España","temporalCoverage":"2026-12","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://www.studio32.es/auditoria/datos/puntos.json"}]}]}</script>
     <link rel="preload" href="../assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/portada/portada.css?v=20261227-2">
@@ -47,7 +47,7 @@
         <span class="etiqueta">Metodología y datos</span>
         <h1 class="hero__titulo hero__titulo--corto">Cómo leemos la web <em>de cada restaurante.</em></h1>
         <p class="hero__entradilla">Lo que mide el Índice Studio32, de dónde salen los datos, cómo se calcula la nota y hasta dónde llega.
-            <strong>Medición de octubre de 2026.</strong></p>
+            <strong>Medición de diciembre de 2026.</strong></p>
     </div>
 </header>
 
@@ -75,6 +75,15 @@
         <p>Con un lector propio, <strong>sin IA</strong>: entra sin ejecutar JavaScript, como hacen muchos robots de IA (Google sí lo ejecuta), lee la portada
             y las páginas principales y guarda lo que encuentra. Respeta el robots.txt de cada web. Cada comprobación guarda su prueba: qué vimos, dónde y cuándo.</p>
 
+        <p>La velocidad se mide aparte: si una web sale lenta, volvemos a medirla más tarde, con menos lecturas a la vez, y cuenta el mejor resultado.</p>
+
+        <h2>Las ediciones</h2>
+        <ul class="datos-lista">
+            <li><b>2.1, diciembre</b><span>Las mismas webs, leídas otra vez una a una. El lector entiende mejor los horarios abreviados y avisa cuando la carta está metida en el código de la página.</span></li>
+            <li><b>2.0, octubre</b><span>Primera edición con toda la Comunitat Valenciana.</span></li>
+        </ul>
+        <p>La lista de restaurantes es la de los mapas de septiembre: si has abierto después, todavía no sales. Escríbenos y te añadimos.</p>
+
         <h2>Las cuatro preguntas</h2>
         <div class="preguntas-m">
             <section><h3>¿Puede entrar?</h3><p>La web funciona y es suya, conexión segura, deja pasar a los robots de las IA, se lee sin JavaScript, está preparada para el móvil, carga rápido y tiene mapa del sitio.</p></section>
@@ -98,8 +107,8 @@
 
         <h2>Cómo comprobamos que funciona</h2>
         <ul class="datos-lista">
-            <li><b>Se repite igual</b><span>147 webs medidas otra vez horas después: la nota cambia de media 0,16 puntos y el orden se mantiene.</span></li>
-            <li><b>Acierta</b><span>35 webs revisadas a mano punto por punto: idiomas y carta coinciden en 34 y 35.</span></li>
+            <li><b>Se repite igual</b><span>En la primera edición medimos 147 webs otra vez horas después: la nota cambia de media 0,16 puntos y el orden se mantiene.</span></li>
+            <li><b>Acierta</b><span>En la primera edición revisamos 35 webs a mano, punto por punto: idiomas y carta coinciden en 34 y 35.</span></li>
             <li><b>Limpia</b><span>dominios caducados, webs de otros negocios y portales se apartan por reglas y a mano.</span></li>
         </ul>
 
@@ -129,13 +138,14 @@
         <div class="pie__col">
             <p class="pie__titulo">Studio32</p>
             <a href="../auditoria/">Mapa del Índice</a>
+            <a href="../indice/">Informe completo</a>
             <a href="../#precio">Precio</a>
             <a href="./">Metodología y datos</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Otros servicios</p>
             <a href="../agente-whatsapp/">Agente de WhatsApp con IA</a>
-            <a href="../recursos/">Recursos</a>
+            <a href="../guias/">Guías para restaurantes</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Legal</p>

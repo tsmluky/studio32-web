@@ -594,3 +594,18 @@ de diagnóstico marcado como tal, precios (gratis → 49 € + IVA de lanzamient
 preguntas y contacto. Las páginas del agente de WhatsApp pasan al pie («Otros servicios»).
 Tipos de local en el mapa (restaurante, bar, cafetería, heladería u horno, comida rápida):
 al buscar un local, el mapa enseña solo los de su tipo; cada tipo tendrá su ranking.
+
+## 2026-12-27 · Portada con la ciudad de noche, índice por ciudades y guías
+
+**Decisión:** el hero usa un lienzo propio (`assets/portada/noche.js`) en vez de MapLibre. Las páginas `indice/`, `indice/<ciudad>/`,
+`guias/` y `llms.txt`, y las cifras marcadas con `data-c` en portada, mapa y metodología, las escribe `_plantillas/generar-indice.py`
+a partir de `site/auditoria/datos/`. No se editan a mano. Todos los controles a la vez: `bash _plantillas/comprobar.sh <python>`.
+
+**Por qué:** una cifra escrita a mano se queda vieja; así, al volver a medir, cambian todas a la vez. La portada pesa menos.
+
+## 2026-12-27 · Índice 2.1, diciembre de 2026
+
+**Decisión:** se vuelven a leer las 5.729 webs. Repo Visibilidad-IA → `herramientas/edicion_diciembre.py exportar <site>`.
+Un error 403 se cuenta como «no dejó entrar a nuestro lector», nunca como «nadie puede ver tu web».
+
+**Por qué:** los datos de octubre restaban confianza, y un error delante del dueño cuesta la venta.

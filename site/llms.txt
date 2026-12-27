@@ -1,0 +1,26 @@
+# Studio32
+
+> Medimos cómo leen las IA las webs de los restaurantes y las arreglamos. Comunitat Valenciana, España.
+
+Índice Studio32, diciembre de 2026: 2.741 webs de restaurantes leídas. 64 % solo en español. 65 % sin la carta en texto. De 17.241 restaurantes en los mapas, 367 tienen web en inglés y con la carta en texto.
+
+## Servicio
+
+- [Mapa y diagnóstico gratuito](https://www.studio32.es/auditoria/): busca un restaurante y mira qué puede leer una IA de su web.
+- [Precios](https://www.studio32.es/#precio): análisis completo gratis para los cinco primeros restaurantes, después 49 € + IVA. Arreglos desde 290 € + IVA. Web nueva desde 900 € + IVA.
+- Contacto: Francisco, francisco@studio32.es, +34 657 695 181.
+
+## Datos
+
+- [Informe del índice](https://www.studio32.es/indice/)
+- [València](https://www.studio32.es/indice/valencia/): 3.038 restaurantes en los mapas, 687 con web que funciona, 259 en inglés.
+- [Alicante](https://www.studio32.es/indice/alicante/): 1.147 restaurantes en los mapas, 226 con web que funciona, 73 en inglés.
+- [Benidorm](https://www.studio32.es/indice/benidorm/): 658 restaurantes en los mapas, 73 con web que funciona, 37 en inglés.
+- [Dénia](https://www.studio32.es/indice/denia/): 426 restaurantes en los mapas, 102 con web que funciona, 41 en inglés.
+- [Castelló](https://www.studio32.es/indice/castellon/): 417 restaurantes en los mapas, 74 con web que funciona, 14 en inglés.
+- [Metodología y datos abiertos](https://www.studio32.es/metodologia/)
+
+## Guías
+
+- [Cómo aparecer en ChatGPT si tienes un restaurante](https://www.studio32.es/guias/restaurante-en-chatgpt/)
+- [Carta en PDF, en foto o en texto](https://www.studio32.es/guias/carta-pdf-o-texto/)

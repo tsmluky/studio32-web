@@ -36,6 +36,7 @@
   const IDIOMAS = [['es', 'Español'], ['en', 'Inglés'], ['it', 'Italiano'], ['fr', 'Francés'], ['nl', 'Neerlandés'], ['de', 'Alemán']];
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const mesAno = (iso) => { const [a, m] = String(iso || '2026-10').split('-'); return `${MESES[(+m || 10) - 1]} de ${a}`; };
+  const ISO = () => D.medido.split('/').reverse().join('-');        // la fecha de los datos, no escrita a mano
   const BLOQUES = [['acceso', 'Puede entrar'], ['entidad', 'Sabe quién eres'], ['contenido', 'Sabe qué ofreces'], ['idiomas', 'Te entiende en su idioma']];
   const CARTA = {
     texto: 'Tu carta está en texto: una IA puede leer tus platos y precios.',
@@ -74,7 +75,7 @@
 
   // ---------------------------------------------------------------- datos
   async function cargarDatos() {
-    const r = await fetch('datos/puntos.json');
+    const r = await fetch(document.querySelector('link[rel=preload][as=fetch]')?.href || 'datos/puntos.json');
     if (!r.ok) throw new Error('puntos.json ' + r.status);
     D = await r.json();
     const meter = (e, alias = []) => {
@@ -217,7 +218,7 @@
       <section class="lectura" aria-label="Leyendo la web">
         <span class="etiqueta">Leyendo su web como una IA</span>
         <h2 class="lectura__nombre">${esc(e.nombre)}</h2>
-        <p class="lectura__aviso">Repasamos la medición de octubre de 2026.</p>
+        <p class="lectura__aviso">Repasamos la lectura de ${mesAno(ISO())}.</p>
         <ol class="pasos" id="pasos"></ol>
         <button class="saltar" id="saltar" type="button">Ver el resultado ya</button>
       </section>`;
@@ -484,7 +485,7 @@
   function limites() {
     return `<p class="limites">El Índice Studio32 mide cómo puede leer una IA la web de cada restaurante: si puede entrar, si sabe quién eres,
       qué ofreces y en qué idiomas. No mide la calidad del restaurante ni a quién recomienda ChatGPT, y no prometemos ponerte el primero:
-      medimos y te decimos qué arreglar. Medición automática de octubre de 2026; si tu web ha cambiado, la medimos otra vez.
+      medimos y te decimos qué arreglar. Medición automática de ${mesAno(ISO())}; si tu web ha cambiado, la medimos otra vez.
       ¿Ves un error o prefieres no aparecer? <a href="mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Mapa del Índice Studio32')}">Escríbenos</a>.
       <a href="../metodologia/">Cómo medimos</a>.</p>`;
   }
