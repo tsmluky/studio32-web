@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Rescoldo · Carnes a la brasa en Ruzafa, València</title>
+<meta name="description" content="Carne madurada y verdura de temporada a la brasa de encina, en Ruzafa. Carta con pesos y precios, cenas de martes a sábado.">
+<meta name="theme-color" content="#0b0604">
+<style>
+@font-face{font-family:Syne;font-weight:400 800;src:url(../../assets/fonts/syne-normal-latin-0b86590d.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../../assets/fonts/inter-normal-latin.woff2) format('woff2');font-display:swap}
+:root{--n:#0b0604;--h:#efe4d6;--g:#a7968a;--f:#ff7a2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--n);color:var(--h);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}a{color:inherit}:focus-visible{outline:2px solid var(--f);outline-offset:4px}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.045em;margin:0;text-wrap:balance}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;gap:28px;padding:24px 4vw;font-size:15px;font-weight:550}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font:800 18px Syne;letter-spacing:-.02em}
+.h{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:radial-gradient(90% 60% at 50% 105%,#c2440c,#4a1504 45%,var(--n) 80%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.h h1{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:min(12.9vw,34svh);line-height:.9;color:var(--h);pointer-events:none}
+.h p{position:absolute;left:4vw;bottom:36px;margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.35;font-weight:600;max-width:15em;text-shadow:0 1px 16px #0b0604,0 0 4px #0b0604}.h .r{position:absolute;right:4vw;bottom:32px}
+.bt{display:inline-block;padding:16px 28px;background:var(--h);color:var(--n);font-weight:700;text-decoration:none;border-radius:4px;transition:background .2s}.bt:hover{background:#fff}
+section{width:min(1200px,92vw);margin:0 auto;padding:clamp(80px,11vw,160px) 0}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:48px 8vw;align-items:center}.d h2,.c h2,.o h2{font-size:clamp(42px,6.4vw,92px)}.d p{color:var(--g);font-size:18px;max-width:32em;margin:24px 0 0}
+.corte{position:relative;aspect-ratio:1.45;filter:drop-shadow(0 40px 50px #000)}.corte svg{width:100%;height:100%;overflow:visible;display:block}
+.pto{margin-top:34px}.pto label{display:flex;justify-content:space-between;align-items:baseline;font-weight:650;font-size:20px}.pto output{font:800 34px Syne;letter-spacing:-.03em}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:8px 0 0;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#d3233f,#e07a72 45%,#8a6350)}input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#d3233f,#e07a72 45%,#8a6350)}input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--h);border:0;box-shadow:0 4px 14px #000}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--h);border:0}
+.c ul{list-style:none;margin:56px 0 0;padding:0}.c li{display:grid;grid-template-columns:1.5fr 1fr auto;gap:4px 32px;align-items:baseline;padding:24px 0;border-top:1px solid #38261c;transition:padding .3s,color .3s}.c li:last-child{border-bottom:1px solid #38261c}.c li b{font:700 clamp(22px,2.7vw,36px)/1.1 Syne;letter-spacing:-.03em}.c li span{color:var(--g)}.c li i{font:700 24px Syne;font-style:normal;font-variant-numeric:tabular-nums}.c li:hover{color:var(--f);padding-left:14px}
+.o{display:grid;grid-template-columns:1.2fr 1fr;gap:48px 8vw;border-top:1px solid #38261c}.o dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0;font-size:18px}.o dd{margin:0;font-weight:650}.o p{margin:26px 0 0;font-size:18px}.o .bt{margin-top:28px}
+.av{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:0;padding:9px 4vw;background:#000;font-size:13px;color:#d8ccbf}.av a{color:#e3c07e}.h p,.h .r{margin-bottom:34px}
+@media(max-width:760px){nav{gap:18px;padding:18px 5vw}.h h1{top:17%;font-size:13.2vw}.h p{left:5vw;bottom:92px}.h .r{left:5vw;right:5vw;bottom:22px;text-align:center}.d,.o{grid-template-columns:1fr}.c li{grid-template-columns:1fr auto}.c li span{grid-column:1;grid-row:2;font-size:15px}.c li i{grid-row:1;grid-column:2}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Rescoldo","servesCuisine":["Carnes a la brasa"],"address":{"@type":"PostalAddress","streetAddress":"Carrer de la Brasa, 12","addressLocality":"València","addressCountry":"ES"},"telephone":"+34 600 000 000","openingHours":"Tu-Sa 20:00-23:30"}</script>
+</head>
+<body>
+<nav><a href="./">Rescoldo</a><a href="#carta">Carta</a><a href="#reservar">Reservar</a></nav>
+<header class="h"><canvas aria-hidden="true"></canvas><h1>Rescoldo</h1><p>Carne y verdura sobre leña de encina. En Ruzafa, València.</p><div class="r"><a class="bt" href="tel:+34600000000">Reservar mesa</a></div></header>
+<main>
+<section class="d"><div><h2>Dinos el punto</h2><p>La sacamos del fuego unos grados antes y termina de hacerse en la tabla. Mueve el mando y verás cómo llega a tu mesa.</p>
+<div class="pto"><label for="p"><span id="n" aria-live="polite">Al punto</span><output id="g" for="p">56 °C</output></label><input id="p" type="range" min="46" max="70" value="56" aria-label="Punto de la carne, en grados"></div></div>
+<div class="corte" aria-hidden="true"><svg viewBox="0 0 580 400"><defs>
+<radialGradient id="c" cx=".5" cy=".5" r=".56" fx=".5" fy=".48"><stop id="c0" offset="0"/><stop id="c1" offset=".5"/><stop id="c2" offset=".83"/><stop offset=".94" stop-color="#6f4a37"/><stop offset="1" stop-color="#1d0d07"/></radialGradient>
+<filter id="v" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".014 .06" numOctaves="4" seed="8" result="t"/><feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .76  0 0 0 7 -4.15"/><feComposite in2="SourceGraphic" operator="in"/><feGaussianBlur stdDeviation=".5"/></filter>
+<filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></defs>
+<g filter="url(#b)"><path fill="#170a05" d="M66 206C50 104 148 34 280 40s262 48 256 152-108 170-250 170S82 308 66 206z"/><path fill="#e9cf9f" d="M80 214c-12-60 6-100 44-130 8 60-10 110 14 176 10 30 36 56 58 68-66-14-106-54-116-114z"/><path id="m" fill="url(#c)" d="M122 196C112 116 180 62 288 62s230 40 228 130-90 148-222 148-162-64-172-144z"/></g>
+<path filter="url(#v)" opacity=".3" fill="#fff" d="M136 196C126 124 190 76 288 76s214 34 212 116-86 134-208 134-146-58-156-130z"/></svg></div></section>
+<section class="c" id="carta"><h2>Carta</h2><ul>
+<li><b>Chuleta de vaca, 45 días</b><span>1 kg, para dos</span><i>62 €</i></li><li><b>Entraña</b><span>300 g, con chimichurri</span><i>24 €</i></li><li><b>Pluma ibérica</b><span>250 g</span><i>22 €</i></li><li><b>Pulpo a la brasa</b><span>Con patata y pimentón</span><i>21 €</i></li><li><b>Alcachofas</b><span>De Benicarló, en temporada</span><i>13 €</i></li><li><b>Puerros con romesco</b><span>Enterrados en la ceniza</span><i>12 €</i></li></ul></section>
+<section class="o" id="reservar"><div><h2>De martes a sábado, solo cenas</h2></div><div><dl><dt>Martes a jueves</dt><dd>20:00 – 23:00</dd><dt>Viernes y sábado</dt><dd>20:00 – 23:30</dd><dt>Domingo y lunes</dt><dd>Cerrado</dd></dl><p>Carrer de la Brasa, 12<br>46006 València</p><a class="bt" href="tel:+34600000000">Llamar: 600 000 000</a></div></section>
+</main>
+<p class="av">Restaurante inventado. <a href="../../servicios/#web">Volver a Studio32</a></p>
+<script>
+(()=>{ // el punto: interpola el color del corte entre temperaturas
+const T=[[46,'#a3122b','#b01c33','#bd4a4a'],[52,'#c22b3f','#c93c49','#c26a5c'],[56,'#d9596099','#d46d68','#b67661'],[62,'#c98a7a','#bd8470','#a06f5a'],[70,'#97705c','#8d6652','#7f5a46']].map(x=>x.map(v=>typeof v=='string'?v.slice(0,7):v)),h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=document.getElementById('p'),N=[[50,'Vuelta y vuelta'],[54,'Poco hecha'],[59,'Al punto'],[65,'Hecha'],[99,'Muy hecha']];
+const f=()=>{const t=+p.value;let i=T.findIndex(x=>x[0]>=t);i=Math.max(1,i);const a=T[i-1],b=T[i],k=(t-a[0])/(b[0]-a[0]);[1,2,3].forEach(j=>{const A=h(a[j]),B=h(b[j]);document.getElementById('c'+(j-1)).setAttribute('stop-color',`rgb(${A.map((v,n)=>Math.round(v+(B[n]-v)*k))})`)});document.getElementById('g').textContent=t+' °C';document.getElementById('n').textContent=N.find(x=>t<x[0])[1]};p.addEventListener('input',f);f();
+// el fuego: carbón, llama y chispas en un solo sombreador
+const c=document.querySelector('canvas'),g=c.getContext('webgl',{antialias:false,alpha:false});if(!g)return;const V='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}',F=`precision highp float;uniform vec2 r;uniform float t,s;uniform vec3 m;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float b(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+vec3 cel(vec2 p){vec2 i=floor(p),f=fract(p);float d=9.,e=9.,id=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),q=o+.12+.76*vec2(h(i+o),h(i+o+7.7))-f;float k=dot(q,q);if(k<d){e=d;d=k;id=h(i+o+3.1);}else if(k<e)e=k;}return vec3(sqrt(d),sqrt(e)-sqrt(d),id);}
+vec3 brasa(float k){return vec3(1.2,.17,.02)*k+vec3(1.1,.52,.08)*k*k*k+vec3(.6,.7,.45)*pow(k,6.)*.7;}
+void main(){vec2 u=gl_FragCoord.xy/r.y;float A=r.x/r.y;vec2 M=vec2(m.x*A,m.y);float av=m.z*exp(-3.2*length((u-M)*vec2(1.,.75)));vec3 c=vec3(.028,.014,.009);
+float H=.34;
+// llama: lenguas altas, deformadas hacia arriba
+float yy=max(0.,u.y-H+.1);vec2 q=vec2(u.x*3.4,u.y*1.7-t*.95);q.x+=(b(vec2(u.x*2.6,u.y*2.2-t*.6))-.5)*1.5*(.25+yy*1.7);float w=b(q)*.62+b(q*2.3+4.)*.38;float alto=.30+.34*b(vec2(u.x*1.9,t*.22))+av*.42;float cu=1.-yy/alto;float ll=smoothstep(.0,.5,w-.47+cu*.46)*smoothstep(-.02,.3,cu)*smoothstep(H-.1,H+.03,u.y);
+c+=brasa(clamp(ll*1.12,0.,1.2));c+=vec3(.42,.085,.012)*exp(-3.*max(0.,u.y-H))*(.5+.16*n(vec2(t*1.6,2.))+av*.6);
+// leña hecha brasa: trozos con ceniza, encendidos por zonas y por debajo
+if(u.y<H+.05){float z=1./(H+.2-u.y);vec2 p=vec2((u.x-A*.5)*z*1.5,z*2.6);p+=.22*vec2(n(p*2.6),n(p*2.6+9.));vec3 v=cel(p);float gr=b(p*6.),gf=b(p*17.);float cal=smoothstep(.3,.75,b(p*.55+vec2(t*.05,-t*.03)))*.8+.25*n(vec2(t*.8+v.z*20.,v.z*9.))+av*.8;
+float lado=smoothstep(.22,.62,v.x+gr*.2);float grieta=smoothstep(.075,.0,v.y);float piel=smoothstep(.52,.78,gr*.62+gf*.4+cal*.22-.12);
+float k=lado*cal*.62*(.6+.6*gf)+grieta*(.25+cal*.75)+piel*cal*.42;vec3 ash=mix(vec3(.045,.03,.026),vec3(.36,.32,.3),smoothstep(.42,.72,gf*.6+gr*.5)*(.25+.6*v.z)*(1.-lado));vec3 co=ash*(.55+.6*ll)+brasa(clamp(k,0.,1.12));
+float bo=smoothstep(H+.05,H-.03,u.y+.05*n(vec2(u.x*11.,1.)));c=mix(c,co*(.55+.45*smoothstep(-.02,.2,u.y)),bo);}
+// chispas
+for(int i=0;i<26;i++){float f=float(i),v=.16+.22*h(vec2(f,1.)),y=fract(t*v*.55+h(vec2(f,2.)));vec2 p=vec2(A*h(vec2(f,3.+floor(t*v*.55+h(vec2(f,2.)))))+.07*sin(t*1.7+f*2.)*y+.05*sin(t*.6+f),H*.8+y*.85);float d=length((u-p)*vec2(1.,.6));c+=vec3(1.,.5,.13)*(1.-y)*(1.-y)*smoothstep(.0042,.0,d)*2.+vec3(.5,.14,.02)*(1.-y)*exp(-d*170.)*.7;}
+c*=1.-s*.9;c=1.-exp(-c*1.35);gl_FragColor=vec4(pow(c,vec3(.92))+(h(gl_FragCoord.xy+t)-.5)*.018,1.);}`;
+const S=(y,x)=>{const o=g.createShader(y);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},P=g.createProgram();try{g.attachShader(P,S(g.VERTEX_SHADER,V));g.attachShader(P,S(g.FRAGMENT_SHADER,F));g.linkProgram(P)}catch(e){console.error(e);c.remove();return}g.useProgram(P);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');g.vertexAttribPointer(g.getAttribLocation(P,'a'),2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(P,k),ur=U('r'),ut=U('t'),us=U('s'),um=U('m'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;let e=.62,M=[.5,.3,0],me=0,ver=true,ult=0,lento=0;
+const tam=()=>{c.width=Math.max(2,c.clientWidth*e|0);c.height=Math.max(2,c.clientHeight*e|0);g.viewport(0,0,c.width,c.height)};tam();addEventListener('resize',()=>{tam();if(quieto)pinta(9000)});
+const pinta=t=>{g.uniform2f(ur,c.width,c.height);g.uniform1f(ut,t/1000+20);g.uniform1f(us,Math.min(1,scrollY/c.clientHeight));g.uniform3f(um,M[0],M[1],M[2]);g.drawArrays(g.TRIANGLES,0,3)};
+c.parentElement.addEventListener('pointermove',v=>{const q=c.getBoundingClientRect();M[0]=(v.clientX-q.left)/q.width;M[1]=1-(v.clientY-q.top)/q.height;me=1});
+new IntersectionObserver(x=>{ver=x[0].isIntersecting;if(ver&&!quieto)requestAnimationFrame(bu)}).observe(c);let vivo=0;
+function bu(t){if(!ver){vivo=0;return}const d=t-ult;ult=t;if(d>34&&d<400&&e>.3&&++lento>12){e*=.8;lento=0;tam()}M[2]+=(me-M[2])*.08;me*=.965;pinta(t);requestAnimationFrame(bu)}if(quieto)pinta(9000)})();
+</script>
+</body>
+</html>

@@ -8,10 +8,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; SITE = ROOT / 'site'; DATOS = SITE / 'auditoria' / 'datos'
-HOST = 'https://www.studio32.es/'; V = '20261227-4'
+HOST = 'https://www.studio32.es/'; V = '20261227-5'
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 P = json.loads((DATOS / 'puntos.json').read_text(encoding='utf-8'))
 d, m, a = P['medido'].split('/'); FECHA = f'{MESES[int(m) - 1]} de {a}'; ISO = f'{a}-{m}-{d}'
+EDS = json.loads((Path(__file__).parent / 'ediciones.json').read_text(encoding='utf-8')); ED = EDS[-1]
+ORDEN = ['', 'Primera', 'Segunda', 'Tercera', 'Cuarta', 'Quinta', 'Sexta', 'Séptima', 'Octava', 'Novena', 'Décima']
+ordinal = lambda n: ORDEN[n] + ' edición' if n < len(ORDEN) else f'Edición {n}'
+mes_de = lambda f: f'{MESES[int(f.split("/")[1]) - 1]} de {f.split("/")[2]}'
 CIUDADES = [('València', 'València', 'valencia', 'en València'), ('Alacant / Alicante', 'Alicante', 'alicante', 'en Alicante'), ('Benidorm', 'Benidorm', 'benidorm', 'en Benidorm'),
             ('Dénia', 'Dénia', 'denia', 'en Dénia'), ('Castelló de la Plana / Castellón de la Plana', 'Castelló', 'castellon', 'en Castelló')]
 e = html.escape
@@ -59,6 +63,24 @@ MOTIVOS = Counter(next(n for k, n in CAUSAS if k in leer(x)['motivo']) for x in 
 C = cuentas(T); CI = {arch: cuentas(G[mun]) for mun, _, arch, _ in CIUDADES}
 
 # ---------------------------------------------------------------- piezas
+def nav(pre):
+    return f'''<nav class="nav" aria-label="Navegación principal">
+    <div class="contenedor nav__dentro">
+        <a class="marca" href="{pre or "./"}" aria-label="Studio32, inicio">
+            <span class="marca__nombre">Studio32</span>
+            <span class="marca__sub">Visibilidad en IA</span>
+        </a>
+        <div class="nav__enlaces">
+            <a href="{pre}auditoria/">El mapa</a>
+            <a href="{pre}indice/">El índice</a>
+            <a href="{pre}informe/">El informe</a>
+            <a href="{pre}servicios/">Servicios</a>
+            <a href="{pre}#precio">Precio</a>
+        </div>
+        <a class="boton boton--oro boton--peq" href="{pre}auditoria/">Buscar mi restaurante</a>
+    </div>
+</nav>
+'''
 def cabeza(ruta, titulo, desc, grafo, extra=''):
     pre = '../' * ruta.count('/')
     return pre, f'''<!DOCTYPE html>
@@ -82,7 +104,7 @@ def cabeza(ruta, titulo, desc, grafo, extra=''):
     <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False)}</script>
     <link rel="preload" href="{pre}assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{pre}assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{pre}assets/portada/portada.css?v=20261227-2">
+    <link rel="stylesheet" href="{pre}assets/portada/portada.css?v=20261227-3">
     <link rel="stylesheet" href="{pre}assets/portada/indice.css?v={V}">{extra.replace('{pre}', pre)}
     <link rel="stylesheet" href="{pre}measurement-consent.min.css?v={CONSENT}">
     <script src="{pre}measurement-consent.min.js?v={CONSENT}" defer></script>
@@ -91,25 +113,11 @@ def cabeza(ruta, titulo, desc, grafo, extra=''):
 <body>
 <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
 
-<nav class="nav" aria-label="Navegación principal">
-    <div class="contenedor nav__dentro">
-        <a class="marca" href="{pre}" aria-label="Studio32, inicio">
-            <span class="marca__nombre">Studio32</span>
-            <span class="marca__sub">Visibilidad en IA</span>
-        </a>
-        <div class="nav__enlaces">
-            <a href="{pre}auditoria/">El mapa</a>
-            <a href="{pre}indice/">El índice</a>
-            <a href="{pre}guias/">Guías</a>
-            <a href="{pre}#precio">Precio</a>
-        </div>
-        <a class="boton boton--oro boton--peq" href="{pre}auditoria/">Buscar mi restaurante</a>
-    </div>
-</nav>
-'''
+{nav(pre)}'''
 CONSENT = re.search(r'measurement-consent\.min\.css\?v=([\w-]+)', (SITE / 'index.html').read_text(encoding='utf-8'))[1]
 
-def pie(pre):
+def pie(pre): return pie_solo(pre) + '\n</body>\n</html>\n'
+def pie_solo(pre):
     ciudades = ''.join(f'<a href="{pre}indice/{arch}/">{n}</a>\n            ' for _, n, arch, _ in CIUDADES)
     return f'''
 <footer class="pie">
@@ -126,6 +134,13 @@ def pie(pre):
             <a href="{pre}guias/">Guías para restaurantes</a>
         </div>
         <div class="pie__col">
+            <p class="pie__titulo">Studio32</p>
+            <a href="{pre}servicios/">Servicios</a>
+            <a href="{pre}informe/">Cómo es el informe</a>
+            <a href="{pre}#precio">Precios</a>
+            <a href="{pre}agente-whatsapp/">Agente de WhatsApp</a>
+        </div>
+        <div class="pie__col">
             <p class="pie__titulo">Por ciudad</p>
             {ciudades.rstrip()}
         </div>
@@ -136,11 +151,8 @@ def pie(pre):
             <a href="{pre}legal/condiciones">Condiciones</a>
         </div>
     </div>
-    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, medido en {FECHA}. Datos del mapa bajo ODbL.</p>
-</footer>
-</body>
-</html>
-'''
+    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, última actualización: {FECHA}. Datos del mapa bajo ODbL.</p>
+</footer>'''
 def migas(*pasos):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": HOST + r} for i, (n, r) in enumerate((('Studio32', ''),) + pasos)]}
 ORG = {"@type": "Organization", "@id": HOST + "#organizacion", "name": "Studio32", "url": HOST}
@@ -181,10 +193,29 @@ def hero(etiqueta, h1, entradilla):
 RUTAS = []
 
 # ---------------------------------------------------------------- informe
+def cambios():
+    """Lo que ha cambiado en las webs desde la edición anterior. Solo señales que cambia el dueño, no las que afina nuestro lector."""
+    m = ED.get('cambios')
+    if not m: return ''
+    L = [(m['rompen'], 'webs han dejado de funcionar', 'Se leían en la edición anterior. Hoy dan error, están vacías o su dominio ha caducado.', 1), (m['vuelven'], 'han vuelto a funcionar', 'Estaban caídas y ya se pueden leer.', 0),
+         (m['descripcion'][0], 'tienen ya la descripción completa', f"En {m['descripcion'][1]} ha pasado lo contrario.", 0), (m['schema'][0], 'tienen ya la ficha de restaurante completa para máquinas', f"En {m['schema'][1]} ha pasado lo contrario.", 0),
+         (m['cinco'][0], 'han llegado a cinco idiomas o más', 'Es lo que menos se mueve, y lo que más nota un turista.', 0)]
+    lis = ''.join(f'<li{" class=mal" if x else ""}><b>{miles(n)}</b><span><strong>{t}</strong>{d}</span></li>' for n, t, d, x in L if n)
+    return f'''
+<section class="seccion seccion--oscura cambios">
+    <div class="contenedor">
+        <h2 class="titulo titulo--claro">Lo que ha cambiado <em>desde la última vez.</em></h2>
+        <p class="entradilla entradilla--clara">Leemos otra vez las mismas webs y las comparamos una a una. Entre la edición anterior y esta:</p>
+        <ul class="cambios__lista">{lis}</ul>
+        <p class="cambios__nota">{miles(m["comparadas"])} webs se pudieron leer en las dos ediciones. <a href="../metodologia/#ediciones">Todas las ediciones</a></p>
+    </div>
+</section>
+'''
+
 def informe():
     ruta = 'indice/'; titulo = f'Restaurantes e IA: qué puede leer ChatGPT de {miles(C["viva"])} webs · Índice Studio32'
     desc = f'Hemos leído {miles(C["viva"])} webs de restaurantes de la Comunitat Valenciana como las lee una IA. {pct(C["solo_es"], C["viva"])} % solo en español y {pct(C["sin_carta"], C["viva"])} % sin carta en texto. Datos por ciudad, {FECHA}.'
-    qs = [('¿Cada cuánto se actualiza el índice?', f'Esta edición es de {FECHA}. La anterior fue de octubre de 2026. Cada ficha del mapa lleva la fecha de su lectura.'),
+    qs = [('¿Cada cuánto se actualiza el índice?', f'De forma periódica: leemos otra vez todas las webs y comparamos con la edición anterior. Esta es la {ordinal(ED["n"]).lower()}, y la última actualización es de {FECHA}. Cada ficha del mapa lleva la fecha de su lectura. Si has cambiado tu web, escríbenos y la volvemos a leer.'),
           ('¿Puedo citar estos datos?', f'Sí. Cita «Índice Studio32, {FECHA}» y enlaza esta página. Los datos del mapa se pueden descargar en la <a href="../metodologia/#datos-abiertos">metodología</a>, con licencia ODbL.'),
           ('¿Una nota alta garantiza que ChatGPT me recomiende?', 'No. Mide lo que depende de tu web: si se puede leer y qué se entiende. A quién nombra una IA cambia con cada pregunta y nadie lo controla.')]
     dataset = {"@type": "Dataset", "name": "Índice Studio32 de lectura por IA · restaurantes de la Comunitat Valenciana", "description": desc, "url": HOST + ruta, "creator": ORG, "license": "https://opendatacommons.org/licenses/odbl/1-0/",
@@ -196,7 +227,7 @@ def informe():
     tabla = ''.join(f'<tr><th scope="row">{f"""<a href="{enlace[mun]}/">{e(corto(mun))}</a>""" if mun in enlace else e(corto(mun))}</th><td>{miles(c["mapas"])}</td><td>{miles(c["viva"])}</td><td>{pct(c["en"], c["viva"])} %</td><td>{pct(c["carta"]["texto"], c["viva"])} %</td><td>{round(c["media"])}</td></tr>' for mun, c in filas)
     k = C['carta']
     faltas = ''.join(f'<li><b>{NOMBRES[c][0][0].upper() + NOMBRES[c][0][1:]}</b><span>Falta o está a medias en <strong>{pct(n, C["viva"])} de cada 100</strong> webs. {NOMBRES[c][1]}</span></li>' for n, c in C['faltas'][:6])
-    escribir(ruta, h + hero(f'Índice Studio32 · {FECHA}', 'Qué puede leer una IA <em>de los restaurantes valencianos.</em>',
+    escribir(ruta, h + hero(f'{ordinal(ED["n"])} · Última actualización: {FECHA}', 'Qué puede leer una IA <em>de los restaurantes valencianos.</em>',
         f'Hemos ido a {miles(C["web"])} webs de restaurantes. <strong>Pudimos leer {miles(C["viva"])}. Solo {miles(C["en_carta"])} están en inglés y con la carta en texto.</strong>') + f'''
 <main id="contenido">
 <section class="seccion">
@@ -228,7 +259,7 @@ def informe():
         <p>Casi todo son textos y datos. No hace falta cambiar el diseño de la web.</p>
     </div>
 </section>
-
+{cambios()}
 <section class="seccion seccion--papel">
     <div class="contenedor">
         <span class="etiqueta etiqueta--osc">Por ciudad</span>
@@ -439,10 +470,14 @@ def cifras_y_mapa():
     s = re.sub(r'(<!-- ciudades:inicio -->).*?(<!-- ciudades:fin -->)', lambda x: x[1] + tarjetas + x[2], s, flags=re.S)
     f.write_text(s, encoding='utf-8', newline='\n')
     val = {'webs': miles(C['viva']), 'web': miles(C['web']), 'mapas': miles(C['mapas']), 'fecha': FECHA, 'media': str(round(C['media'])), 'cinco': dec(100 * C['cinco'] / C['viva']), 'ilegibles': str(pct(C['web'] - C['viva'], C['web'])),
-           'solo_es': str(pct(C['solo_es'], C['viva'])), 'sin_carta': str(pct(C['sin_carta'], C['viva'])), 'en_carta': miles(C['en_carta'])}
+           'solo_es': str(pct(C['solo_es'], C['viva'])), 'sin_carta': str(pct(C['sin_carta'], C['viva'])), 'en_carta': miles(C['en_carta']), 'edicion': ordinal(ED['n'])}
+    lista = ''.join(f'<li><b>{ordinal(x["n"])}, {mes_de(x["fecha"])}</b><span>{miles(x["webs"])} webs leídas. {x["texto"]}</span></li>' for x in reversed(EDS))
     for nombre in ('index.html', 'auditoria/index.html', 'metodologia/index.html'):
-        f = SITE / nombre; s = f.read_text(encoding='utf-8')
-        s = re.sub(rf'(?:{"|".join(MESES)}) de 20\d\d', FECHA, s); s = re.sub(r'"temporalCoverage":"[\d-]+"', f'"temporalCoverage":"{ISO[:7]}"', s)
+        f = SITE / nombre; s = f.read_text(encoding='utf-8'); p = '../' * nombre.count('/')
+        if '<footer class="pie">' in s:   # la portada y la metodología llevan el mismo menú y el mismo pie que el resto
+            s = re.sub(r'<nav class="nav".*?</nav>\n', lambda _: nav(p), s, count=1, flags=re.S); s = re.sub(r'<footer class="pie">.*?</footer>', lambda _: pie_solo(p).strip(), s, count=1, flags=re.S)
+            s = re.sub(r'(portada\.css|indice\.css)\?v=[\w-]+', lambda x: x[1] + ('?v=20261227-3' if x[1] == 'portada.css' else f'?v={V}'), s)
+        s = re.sub(rf'(?:{"|".join(MESES)}) de 20\d\d', FECHA, s); s = re.sub(r'(<!-- ediciones:inicio -->).*?(<!-- ediciones:fin -->)', lambda x: x[1] + lista + x[2], s, flags=re.S); s = re.sub(r'"temporalCoverage":"[\d-]+"', f'"temporalCoverage":"{ISO[:7]}"', s)
         s = re.sub(r'(<(\w+)[^>]*\bdata-c="(\w+)"[^>]*>)[^<]*(</\2>)', lambda x: x[1] + val[x[3]] + x[4], s)
         f.write_text(s, encoding='utf-8', newline='\n')
     f = SITE / 'sitemap.xml'; s = f.read_text(encoding='utf-8')
@@ -453,11 +488,13 @@ def cifras_y_mapa():
 
 > Medimos cómo leen las IA las webs de los restaurantes y las arreglamos. Comunitat Valenciana, España.
 
-Índice Studio32, {FECHA}: {miles(C["viva"])} webs de restaurantes leídas. {pct(C["solo_es"], C["viva"])} % solo en español. {pct(C["sin_carta"], C["viva"])} % sin la carta en texto. De {miles(C["mapas"])} restaurantes en los mapas, {miles(C["en_carta"])} tienen web en inglés y con la carta en texto.
+Índice Studio32, {ordinal(ED["n"]).lower()}, última actualización {FECHA}: {miles(C["viva"])} webs de restaurantes leídas. {pct(C["solo_es"], C["viva"])} % solo en español. {pct(C["sin_carta"], C["viva"])} % sin la carta en texto. De {miles(C["mapas"])} restaurantes en los mapas, {miles(C["en_carta"])} tienen web en inglés y con la carta en texto.
 
 ## Servicio
 
 - [Mapa y diagnóstico gratuito]({HOST}auditoria/): busca un restaurante y mira qué puede leer una IA de su web.
+- [Todos los servicios]({HOST}servicios/): visibilidad en IA, carta en seis idiomas, web nueva, agente de WhatsApp y herramientas a medida.
+- [Un informe de ejemplo, entero]({HOST}informe/): qué se mira, cómo se entrega y el PDF completo de un restaurante inventado.
 - [Precios]({HOST}#precio): análisis completo gratis para los cinco primeros restaurantes, después 49 € + IVA. Arreglos desde 290 € + IVA. Web nueva desde 900 € + IVA.
 - Contacto: Francisco, francisco@studio32.es, +34 657 695 181.
 

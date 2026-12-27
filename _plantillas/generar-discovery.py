@@ -136,7 +136,7 @@ def layout(slug, title, description, answer, content, page_type='hub', reviewed=
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <nav class="navbar" aria-label="Principal"><div class="container nav-inner">
 <a href="{prefix}" class="logo" aria-label="Studio32 · Digital Systems"><span class="logo-mark">STUDIO32</span><span class="logo-sub">Digital Systems</span></a>
-<div class="nav-right"><a class="nav-link" href="{prefix}recursos/">Recursos</a><a class="nav-link" href="{prefix}herramientas/">Herramientas</a><a class="nav-btn" href="{prefix}#control" data-cta="demo">Probar el agente</a></div></div></nav>
+<div class="nav-right"><a class="nav-link" href="{prefix}recursos/">Recursos</a><a class="nav-link" href="{prefix}herramientas/">Herramientas</a><a class="nav-btn" href="{prefix}#control" data-cta="demo">Ver el agente</a></div></div></nav>
 <header class="vertical-hero resource-hero"><div class="container"><nav class="migas" aria-label="Ruta">{crumb}</nav>
 <p class="section-label">[ {esc(HUBS.get(hub, ('Studio32',))[0]).upper()} ]</p>
 <h1>{esc(title)}</h1><p class="vertical-entrada">{esc(answer)}</p>{date}</div></header>
@@ -181,7 +181,7 @@ def calculator():
 <p class="section-label">[ SEGÚN TUS SUPUESTOS ]</p><h3>Valor potencial asociado a esas consultas</h3><p class="calculator-amount"><output id="monthly-value"></output><span> al mes</span></p>
 <dl><div><dt>Consultas en riesgo / mes</dt><dd id="risk-enquiries"></dd></div><div><dt>Clientes potenciales / mes</dt><dd id="potential-clients"></dd></div><div><dt>Valor central anual</dt><dd id="annual-value"></dd></div><div><dt>Rango anual de escenarios</dt><dd id="annual-range"></dd></div></dl>
 <p>Es una estimación de oportunidad, no una pérdida demostrada ni beneficio. El rango varía el porcentaje sin resolver en ±10 puntos, manteniendo los demás supuestos.</p>
-<p>Studio32 permite evaluar el recorrido de recepción, reserva y control del equipo. Comprueba esas tareas en la demo antes de decidir.</p><a href="../../agente-whatsapp/#control" class="hero-link" data-cta="calculator_demo">Probar el agente</a></div></section>'''
+<p>Studio32 permite evaluar el recorrido de recepción, reserva y control del equipo. Comprueba esas tareas en la demo antes de decidir.</p><a href="../../agente-whatsapp/#control" class="hero-link" data-cta="calculator_demo">Ver el agente</a></div></section>'''
 
 
 def render_page(page):
@@ -202,7 +202,7 @@ def render_page(page):
     body += '</div></section>'
     commercial = page['commercialTarget']
     labels = {'panel-de-control':'Ver cómo se organiza el panel', 'precio-agente-whatsapp':'Revisar qué incluye la implantación', 'agente-whatsapp-clinicas-dentales':'Ver el recorrido para una clínica dental', 'agente-whatsapp-restaurantes':'Ver el recorrido para restaurantes', 'agente-whatsapp-centros-esteticos':'Ver el recorrido para centros de estética', 'agente-whatsapp-servicios-locales':'Ver el recorrido para servicios locales'}
-    body += f'<section class="resource-cta resource-section"><p class="section-label">[ DEL CRITERIO AL PRODUCTO ]</p><h2>Comprueba el recorrido en una demo.</h2><p>Empieza por una consulta habitual, una acción y una excepción. La implantación se revisa con la información y las reglas de tu negocio.</p><div class="hero-actions"><a class="hero-cta" href="{relative(slug,"")}#control" data-cta="demo">Probar el agente</a><a class="hero-link" href="{relative(slug,commercial)}">{labels[commercial]}</a></div></section>'
+    body += f'<section class="resource-cta resource-section"><p class="section-label">[ DEL CRITERIO AL PRODUCTO ]</p><h2>Comprueba el recorrido en una demo.</h2><p>Empieza por una consulta habitual, una acción y una excepción. La implantación se revisa con la información y las reglas de tu negocio.</p><div class="hero-actions"><a class="hero-cta" href="{relative(slug,"")}#control" data-cta="demo">Ver el agente</a><a class="hero-link" href="{relative(slug,commercial)}">{labels[commercial]}</a></div></section>'
     return layout(slug,page['title'],page['description'],page['answer'],body,page['type'],DATA['reviewedAt'])
 
 

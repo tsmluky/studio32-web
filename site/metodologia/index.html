@@ -19,10 +19,10 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Studio32","item":"https://www.studio32.es/"},{"@type":"ListItem","position":2,"name":"Metodología y datos","item":"https://www.studio32.es/metodologia/"}]},{"@type":"Dataset","name":"Índice Studio32 de lectura por IA · restaurantes de la Comunitat Valenciana","description":"Restaurantes de la Comunitat Valenciana con su tramo de lectura por IA de su web (acceso, identidad, contenido e idiomas), medido en diciembre de 2026.","url":"https://www.studio32.es/metodologia/","creator":{"@type":"Organization","name":"Studio32","url":"https://www.studio32.es/"},"license":"https://opendatacommons.org/licenses/odbl/1-0/","spatialCoverage":"Comunitat Valenciana, España","temporalCoverage":"2026-12","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://www.studio32.es/auditoria/datos/puntos.json"}]}]}</script>
     <link rel="preload" href="../assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/portada/portada.css?v=20261227-2">
-    <link rel="stylesheet" href="../measurement-consent.min.css?v=min-df9e55090f7c045f">
-    <script src="../measurement-consent.min.js?v=min-df9e55090f7c045f" defer></script>
-    <script src="../discovery-events.min.js?v=min-df9e55090f7c045f" defer></script>
+    <link rel="stylesheet" href="../assets/portada/portada.css?v=20261227-3">
+    <link rel="stylesheet" href="../measurement-consent.min.css?v=min-770fe66327331fa3">
+    <script src="../measurement-consent.min.js?v=min-770fe66327331fa3" defer></script>
+    <script src="../discovery-events.min.js?v=min-770fe66327331fa3" defer></script>
 </head>
 <body>
 <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -34,8 +34,10 @@
             <span class="marca__sub">Visibilidad en IA</span>
         </a>
         <div class="nav__enlaces">
-            <a href="../#como">Cómo funciona</a>
-            <a href="../#mapa">El mapa</a>
+            <a href="../auditoria/">El mapa</a>
+            <a href="../indice/">El índice</a>
+            <a href="../informe/">El informe</a>
+            <a href="../servicios/">Servicios</a>
             <a href="../#precio">Precio</a>
         </div>
         <a class="boton boton--oro boton--peq" href="../auditoria/">Buscar mi restaurante</a>
@@ -47,7 +49,7 @@
         <span class="etiqueta">Metodología y datos</span>
         <h1 class="hero__titulo hero__titulo--corto">Cómo leemos la web <em>de cada restaurante.</em></h1>
         <p class="hero__entradilla">Lo que mide el Índice Studio32, de dónde salen los datos, cómo se calcula la nota y hasta dónde llega.
-            <strong>Medición de diciembre de 2026.</strong></p>
+            <strong><span data-c="edicion">Tercera edición</span>. Última actualización: diciembre de 2026.</strong></p>
     </div>
 </header>
 
@@ -77,11 +79,9 @@
 
         <p>La velocidad se mide aparte: si una web sale lenta, volvemos a medirla más tarde, con menos lecturas a la vez, y cuenta el mejor resultado.</p>
 
-        <h2>Las ediciones</h2>
-        <ul class="datos-lista">
-            <li><b>2.1, diciembre</b><span>Las mismas webs, leídas otra vez una a una. El lector entiende mejor los horarios abreviados y avisa cuando la carta está metida en el código de la página.</span></li>
-            <li><b>2.0, octubre</b><span>Primera edición con toda la Comunitat Valenciana.</span></li>
-        </ul>
+        <h2 id="ediciones">Las ediciones</h2>
+        <p>El índice se actualiza de forma periódica: leemos otra vez todas las webs y comparamos cada una con su lectura anterior. <a href="../indice/">Lo que ha cambiado</a> se publica con cada edición.</p>
+        <ul class="datos-lista"><!-- ediciones:inicio --><li><b>Tercera edición, diciembre de 2026</b><span>2.741 webs leídas. Las mismas webs, leídas otra vez una a una. El lector entiende mejor los horarios abreviados y avisa cuando la carta está metida en el código de la página.</span></li><li><b>Segunda edición, octubre de 2026</b><span>2.795 webs leídas. Toda la Comunitat Valenciana, solo restaurantes.</span></li><li><b>Primera edición, octubre de 2026</b><span>891 webs leídas. Un primer estudio, para probar el método.</span></li><!-- ediciones:fin --></ul>
         <p>La lista de restaurantes es la de los mapas de septiembre: si has abierto después, todavía no sales. Escríbenos y te añadimos.</p>
 
         <h2>Las cuatro preguntas</h2>
@@ -136,16 +136,26 @@
             <p class="pie__texto">Medimos cómo leen las IA las webs de los restaurantes y las arreglamos.</p>
         </div>
         <div class="pie__col">
-            <p class="pie__titulo">Studio32</p>
+            <p class="pie__titulo">El índice</p>
             <a href="../auditoria/">Mapa del Índice</a>
             <a href="../indice/">Informe completo</a>
-            <a href="../#precio">Precio</a>
-            <a href="./">Metodología y datos</a>
+            <a href="../metodologia/">Metodología y datos</a>
+            <a href="../guias/">Guías para restaurantes</a>
         </div>
         <div class="pie__col">
-            <p class="pie__titulo">Otros servicios</p>
-            <a href="../agente-whatsapp/">Agente de WhatsApp con IA</a>
-            <a href="../guias/">Guías para restaurantes</a>
+            <p class="pie__titulo">Studio32</p>
+            <a href="../servicios/">Servicios</a>
+            <a href="../informe/">Cómo es el informe</a>
+            <a href="../#precio">Precios</a>
+            <a href="../agente-whatsapp/">Agente de WhatsApp</a>
+        </div>
+        <div class="pie__col">
+            <p class="pie__titulo">Por ciudad</p>
+            <a href="../indice/valencia/">València</a>
+            <a href="../indice/alicante/">Alicante</a>
+            <a href="../indice/benidorm/">Benidorm</a>
+            <a href="../indice/denia/">Dénia</a>
+            <a href="../indice/castellon/">Castelló</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Legal</p>
@@ -154,7 +164,7 @@
             <a href="../legal/condiciones">Condiciones</a>
         </div>
     </div>
-    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Datos del mapa bajo ODbL.</p>
+    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, última actualización: diciembre de 2026. Datos del mapa bajo ODbL.</p>
 </footer>
 </body>
 </html>

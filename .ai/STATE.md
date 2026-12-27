@@ -234,3 +234,13 @@ efectiva y demanda. No confundir solicitud/sitemap con indexación ni QA con
 captación. Registro comercial: copiar plantilla a un lugar privado antes de usar.
 Revisiones 01/11, 01/12 y 31/12/2026; no son automatizaciones programadas.
 Seguimiento: `docs/seo/MEASUREMENT.md`, `BACKLOG.md`, `EXPERIMENTS.md`, `QA.md`.
+
+## 27/12/2026 noche · rama `webs-de-ejemplo` (sin publicar)
+
+Servicios nuevos, índice por ediciones con «lo que ha cambiado», informe de ejemplo, condiciones y privacidad
+ampliadas, aviso guiado si el agente de WhatsApp no responde. Siete validadores a 0.
+**No publicar todavía:** Francisco (27/12) no quiere comida ni locales generados por código. Hay borrador con fotos
+reales en `Visibilidad-IA/revisiones/borrador-webs-con-fotos/` (`prop.py` lo monta entero) y hoja en
+`revisiones/webs-con-fotos-reales.jpg`. Con su sí: descargar las fotos a `site/ejemplo/`, servirlas en webp propias
+(nada enlazado a Unsplash), créditos CC BY-SA al pie, cambiar La Muestra a paella de marisco en
+`_plantillas/generar-ejemplo.py` (seis idiomas y JSON-LD), rehacer el informe de ejemplo y las miniaturas, validar y PR.

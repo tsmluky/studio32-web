@@ -6,9 +6,25 @@ const AGENT_BASE = 'https://web-production-d722c.up.railway.app';
 // letal. Mientras el visitante lee, el agente ya se está poniendo en pie.
 // Es un GET al healthcheck: no gasta modelo ni cuenta para el rate limit del chat.
 (function calentarAgente() {
+    // Si el servidor no está (o no responde), la demo pasa a ser guiada: se ve la conversación
+    // de ejemplo y no se ofrece escribir. Nunca decir «agente real conectado» sin que lo esté.
+    const guiada = () => {
+        const root = document.querySelector && document.querySelector('[data-live-demo]');
+        if (!root) return;
+        document.documentElement.classList.add('agente-caido');
+        const estilo = document.createElement('style');
+        estilo.textContent = '.agente-caido .live-composer,.agente-caido .live-takeover,.agente-caido .live-note:not(.live-guiada){display:none!important}';
+        document.head.appendChild(estilo);
+        if (root.querySelector('.live-guiada')) return;
+        const nota = document.createElement('p');
+        nota.className = 'live-note live-guiada';
+        nota.textContent = 'Conversación de ejemplo con datos inventados. ¿Quieres hablar tú con él? Te lo preparamos con los datos de tu negocio.';
+        const sitio = root.querySelector('[data-demo-note]');
+        if (sitio) sitio.after(nota);
+    };
     try {
-        fetch(AGENT_BASE + '/', { mode: 'no-cors', cache: 'no-store' }).catch(() => { });
-    } catch (_) { /* sin red: la demo ya avisa al fallar el primer mensaje */ }
+        fetch(AGENT_BASE + '/health', { cache: 'no-store' }).then((r) => { if (!r.ok) guiada(); }).catch(guiada);
+    } catch (_) { guiada(); }
 })();
 
 // El botón "Hablemos" abre el chat del agente propio de Studio32. Antes esa
@@ -282,7 +298,7 @@ const SECTORES = {
         negocio: 'Clínica Cobalto',
         iniciales: 'CC',
         marcador: 'Clínica Cobalto · ayer por la noche',
-        nota: 'Agente real conectado. Pregúntale lo que se te ocurra: precios, horarios, miedo al dentista, o pídele cita de verdad.',
+        nota: 'Pregúntale lo que se te ocurra: precios, horarios, miedo al dentista, o pídele cita de verdad.',
         placeholder: 'Escribe lo que quieras preguntarle…',
         invitacion: 'Pregúntale por servicios, precios u horarios y prueba el recorrido de una cita. Es una demostración con datos ficticios.',
         showreel: [
@@ -307,7 +323,7 @@ const SECTORES = {
         negocio: 'Casa Duarte',
         iniciales: 'CD',
         marcador: 'Casa Duarte · anoche, en pleno servicio',
-        nota: 'Agente real conectado. Pregúntale por la carta, por alérgenos o pídele mesa de verdad.',
+        nota: 'Pregúntale por la carta, por alérgenos o pídele mesa de verdad.',
         placeholder: 'Pregúntale por la carta o pide mesa…',
         invitacion: 'Pregúntale por la carta, alérgenos u horarios y prueba el recorrido de una reserva. Es una demostración con datos ficticios.',
         showreel: [
@@ -330,7 +346,7 @@ const SECTORES = {
         negocio: 'Instalaciones Vera',
         iniciales: 'IV',
         marcador: 'Instalaciones Vera · antes de abrir el taller',
-        nota: 'Agente real conectado. Pídele presupuesto y fíjate en lo que pregunta antes de pasarte al técnico.',
+        nota: 'Pídele presupuesto y fíjate en lo que pregunta antes de pasarte al técnico.',
         placeholder: 'Cuéntale qué necesitas…',
         invitacion: 'Cuéntale qué servicio necesitas y observa cómo prepara la solicitud para el técnico. Es una demostración con datos ficticios.',
         showreel: [
@@ -353,7 +369,7 @@ const SECTORES = {
         negocio: 'Estudio Áurea',
         iniciales: 'EA',
         marcador: 'Estudio Áurea · domingo, con el centro cerrado',
-        nota: 'Agente real conectado. Cuéntale un problema sin saber cómo se llama el tratamiento, pregúntale el precio o pide hora con una profesional concreta.',
+        nota: 'Cuéntale un problema sin saber cómo se llama el tratamiento, pregúntale el precio o pide hora con una profesional concreta.',
         placeholder: 'Cuéntale qué te preocupa…',
         invitacion: 'Pregúntale por tratamientos, precios u horarios y prueba el recorrido de una cita. Es una demostración con datos ficticios.',
         showreel: [
@@ -424,7 +440,7 @@ function plantillaDemo() {
             <span aria-hidden="true">→</span>
         </button>
     </form>
-    <p class="live-note" data-demo-note>Agente real conectado. Pregúntale lo que se te ocurra: precios,
+    <p class="live-note" data-demo-note>Pregúntale lo que se te ocurra: precios,
         horarios, miedo al dentista, o pídele cita de verdad.</p>
 </div>
 
@@ -830,7 +846,7 @@ function initLiveDemo() {
         appointment.hidden = true;
         appointment.classList.remove('is-new');
         setNote(sector.nota, false);
-        limpiar('Agente real · escríbele tú');
+        limpiar('Escríbele tú');
         rowBadge.textContent = 'Agente';
         rowBadge.classList.remove('is-hot');
         actionEl.textContent = 'Intervenir';

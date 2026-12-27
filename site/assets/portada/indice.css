@@ -32,3 +32,6 @@
 .titulo--menor { font-size: clamp(26px, 2.8vw, 34px); margin-top: 52px; }
 @media (max-width: 860px) { .ciudades-i--tres { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .ciudades-i--tres { grid-template-columns: 1fr; } }
+/* Lo que cambia entre ediciones */
+.cambios__lista { list-style: none; margin: 56px 0 0; padding: 0; } .cambios__lista li { display: grid; grid-template-columns: 190px 1fr; gap: 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, .14); } .cambios__lista b { font: 500 clamp(44px, 5vw, 68px)/1 'Playfair Display', serif; color: #7fc79b; font-variant-numeric: lining-nums tabular-nums; } .cambios__lista .mal b { color: #f0907c; } .cambios__lista span { color: #b9afa3; font-size: 16px; } .cambios__lista strong { display: block; color: #f6efe5; font-weight: 550; font-size: 20px; margin-bottom: 4px; } .cambios__nota { margin: 32px 0 0; color: #b9afa3; font-size: 15px; } .cambios__nota a { color: #e2bd74; }
+@media (max-width: 640px) { .cambios__lista li { grid-template-columns: 92px 1fr; gap: 16px; } .cambios__lista strong { font-size: 18px; } }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://la-muestra.example/</loc></url>
+<url><loc>https://la-muestra.example/carta/</loc></url>
+<url><loc>https://la-muestra.example/en/</loc></url>
+<url><loc>https://la-muestra.example/en/menu/</loc></url>
+<url><loc>https://la-muestra.example/it/</loc></url>
+<url><loc>https://la-muestra.example/it/menu/</loc></url>
+<url><loc>https://la-muestra.example/fr/</loc></url>
+<url><loc>https://la-muestra.example/fr/carte/</loc></url>
+<url><loc>https://la-muestra.example/de/</loc></url>
+<url><loc>https://la-muestra.example/de/speisekarte/</loc></url>
+<url><loc>https://la-muestra.example/nl/</loc></url>
+<url><loc>https://la-muestra.example/nl/menukaart/</loc></url>
+</urlset>

@@ -1,5 +1,5 @@
 {
-  "version": "min-df9e55090f7c045f",
+  "version": "min-770fe66327331fa3",
   "tools": {
     "terser": "5.51.2",
     "clean_css": "5.3.3"
@@ -18,12 +18,12 @@
     {
       "source": "script.js",
       "target": "script.min.js",
-      "source_sha256_lf": "68d24483fa994c0f55685f08a1637bb4fcd3186a4b8acee2182348f32466f953",
-      "target_sha256_lf": "bce489c426181fbefa16e9aafe8b967f26e3b2a7e99191e301f8fa0b297534b6",
-      "bytes_before": 45995,
-      "bytes_after": 29990,
-      "gzip_before": 13042,
-      "gzip_after": 8950
+      "source_sha256_lf": "ef4f0e51d20599050cbb4d3af1926497d816cb12147c84057bd6bbeb86061ee4",
+      "target_sha256_lf": "8c3e49a69ec4757c83945ae46791d0f1767badff695331412bf8a79c7fbfc1b5",
+      "bytes_before": 46917,
+      "bytes_after": 30624,
+      "gzip_before": 13346,
+      "gzip_after": 9167
     },
     {
       "source": "measurement-consent.css",

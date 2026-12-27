@@ -158,13 +158,13 @@
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f7f4ee'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='18' fill='%238a6421'>32</text></svg>">
     <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-2">
+    <link rel="stylesheet" href="assets/portada/portada.css?v=20261227-3">
     <link rel="stylesheet" href="assets/portada/noche.css?v=20261227-3">
-    <link rel="stylesheet" href="assets/portada/indice.css?v=20261227-3">
+    <link rel="stylesheet" href="assets/portada/indice.css?v=20261227-5">
     <link rel="stylesheet" href="assets/portada/carta.css?v=20261227-1">
-    <link rel="stylesheet" href="measurement-consent.min.css?v=min-df9e55090f7c045f">
-    <script src="measurement-consent.min.js?v=min-df9e55090f7c045f" defer></script>
-    <script src="discovery-events.min.js?v=min-df9e55090f7c045f" defer></script>
+    <link rel="stylesheet" href="measurement-consent.min.css?v=min-770fe66327331fa3">
+    <script src="measurement-consent.min.js?v=min-770fe66327331fa3" defer></script>
+    <script src="discovery-events.min.js?v=min-770fe66327331fa3" defer></script>
 </head>
 <body data-page-type="home">
 <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
@@ -176,12 +176,11 @@
             <span class="marca__sub">Visibilidad en IA</span>
         </a>
         <div class="nav__enlaces">
-            <a href="#carta">Tu carta</a>
-            <a href="#mapa">El mapa</a>
+            <a href="auditoria/">El mapa</a>
             <a href="indice/">El índice</a>
-            <a href="guias/">Guías</a>
+            <a href="informe/">El informe</a>
+            <a href="servicios/">Servicios</a>
             <a href="#precio">Precio</a>
-            <a href="#preguntas">Preguntas</a>
         </div>
         <a class="boton boton--oro boton--peq" href="auditoria/">Buscar mi restaurante</a>
     </div>
@@ -203,11 +202,11 @@
             <ul class="hero__puntos">
                 <li>Gratis y al momento</li>
                 <li>Sin registrarte</li>
-                <li>Datos de diciembre de 2026</li>
+                <li>Actualizado en diciembre de 2026</li>
             </ul>
         </div>
 
-        <figure class="ventana noche" data-ciudades="assets/portada/ciudades.json?v=20261227-4" data-fondos="assets/portada/ciudades/" aria-label="Cuántos restaurantes de cada ciudad puede leer bien una IA">
+        <figure class="ventana noche" data-ciudades="assets/portada/ciudades.json?v=20261227-5" data-fondos="assets/portada/ciudades/" aria-label="Cuántos restaurantes de cada ciudad puede leer bien una IA">
             <a class="ventana__enlace" href="auditoria/" aria-label="Abrir el mapa y buscar tu restaurante"></a>
             <div class="noche__mapa" aria-hidden="true">
                 <img class="ve" data-c="valencia" src="assets/portada/ciudades/valencia.webp" width="1200" height="1200" alt="" fetchpriority="high">
@@ -362,10 +361,10 @@
 
 <section class="seccion seccion--oscura" id="estudio">
     <div class="contenedor">
-        <span class="etiqueta">El estudio</span>
+        <span class="etiqueta"><span data-c="edicion">Tercera edición</span> · Última actualización: diciembre de 2026</span>
         <h2 class="titulo titulo--claro">Hemos leído <em><span data-c="webs">2.741</span> webs</em> de restaurantes como las lee una IA.</h2>
-        <p class="entradilla entradilla--clara">Webs de restaurantes de la Comunitat Valenciana que pudimos abrir. Las leímos en <strong>diciembre de 2026</strong>,
-            una a una, con las mismas comprobaciones y sin IA.</p>
+        <p class="entradilla entradilla--clara">Webs de restaurantes de la Comunitat Valenciana que pudimos abrir. Las leemos <strong>una a una</strong>, con las mismas comprobaciones y sin IA,
+            y las volvemos a leer para ver qué cambia. <a href="indice/">Lo que ha cambiado desde la última vez</a>.</p>
         <div class="cifras">
             <div class="cifra aparece"><b>6</b><span class="cifra__u">de 10</span><p>solo están en español</p></div>
             <div class="cifra aparece"><b>2</b><span class="cifra__u">de 3</span><p>no tienen una carta en texto que hayamos podido leer</p></div>
@@ -455,7 +454,7 @@
                     <li>Un plan en orden: qué va primero y qué puede esperar</li>
                     <li>Un anexo técnico para quien te lleva la web</li>
                 </ul>
-                <p class="plan__nota">Te lo llevas aunque los arreglos los haga otra persona.</p>
+                <p class="plan__nota">Te lo llevas aunque los arreglos los haga otra persona. <a href="informe/">Ver uno entero</a></p>
                 <a class="boton boton--oro" href="https://wa.me/34657695181?text=Hola%2C%20quiero%20el%20an%C3%A1lisis%20completo%20de%20mi%20restaurante." target="_blank" rel="noopener">Pedir el análisis</a>
             </article>
             <article class="plan plan--arreglos aparece">
@@ -471,6 +470,19 @@
                 <a class="boton boton--tinta" href="https://wa.me/34657695181?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20arreglos." target="_blank" rel="noopener">Pedir presupuesto</a>
             </article>
         </div>
+    </div>
+</section>
+
+<section class="seccion hacemos" id="servicios">
+    <div class="contenedor">
+        <h2 class="titulo">Y si hace falta más, <em>también lo hacemos.</em></h2>
+        <div class="hacemos__rejilla">
+            <a class="hacemos__a" href="ejemplo/arrossar/" target="_blank" rel="noopener"><img src="assets/portada/webs/arrossar.webp" width="960" height="600" loading="lazy" alt="Portada de la web de ejemplo de un hotel inventado junto a la Albufera, al atardecer"><b>Una web nueva, diseñada para ti</b><span>Desde 900 € + IVA. Ábrela y mueve la hora del día</span></a>
+            <a class="hacemos__b" href="ejemplo/rescoldo/" target="_blank" rel="noopener"><img src="assets/portada/webs/rescoldo-c.webp" width="968" height="800" loading="lazy" alt="Portada de la web de ejemplo de una brasería inventada, con fuego en movimiento"><b>Con el carácter de tu local</b><span>Pasa el dedo por el fuego</span></a>
+            <a class="hacemos__c" href="servicios/#carta"><img src="assets/portada/webs/tereseta-c.webp" width="968" height="800" loading="lazy" alt="Portada de la web de ejemplo de un bar de vermut inventado"><b>La carta en seis idiomas, con QR</b><span>Dentro del arreglo, desde 290 € + IVA</span></a>
+            <a class="hacemos__d" href="servicios/#whatsapp"><i lang="en">Table for 4 tomorrow? One of us is coeliac.</i><i class="yo" lang="en">Yes, there is a table for 4 at 2 pm. The kitchen will confirm which dishes are safe.</i><b>Alguien que contesta el WhatsApp</b><span>En el idioma de quien escribe. Precio a medida</span></a>
+        </div>
+        <p class="hacemos__pie"><a class="boton boton--tinta" href="servicios/">Ver todos los servicios</a><span>Los negocios de las webs de ejemplo son inventados. Los diseños, nuestros.</span></p>
     </div>
 </section>
 
@@ -519,20 +531,26 @@
             <p class="pie__texto">Medimos cómo leen las IA las webs de los restaurantes y las arreglamos.</p>
         </div>
         <div class="pie__col">
-            <p class="pie__titulo">Studio32</p>
+            <p class="pie__titulo">El índice</p>
             <a href="auditoria/">Mapa del Índice</a>
-            <a href="#mapa">Probar el mapa</a>
-            <a href="indice/">Informe del índice</a>
-            <a href="guias/">Guías para restaurantes</a>
+            <a href="indice/">Informe completo</a>
             <a href="metodologia/">Metodología y datos</a>
-            <a href="#precio">Precio</a>
+            <a href="guias/">Guías para restaurantes</a>
         </div>
         <div class="pie__col">
-            <p class="pie__titulo">Otros servicios</p>
-            <a href="agente-whatsapp/">Agente de WhatsApp con IA</a>
-            <a href="agente-whatsapp-restaurantes/">Agente de WhatsApp para restaurantes</a>
-            <a href="agente-whatsapp-servicios-locales/">Agente de WhatsApp para negocios locales</a>
-            <a href="recursos/">Recursos de recepción</a>
+            <p class="pie__titulo">Studio32</p>
+            <a href="servicios/">Servicios</a>
+            <a href="informe/">Cómo es el informe</a>
+            <a href="#precio">Precios</a>
+            <a href="agente-whatsapp/">Agente de WhatsApp</a>
+        </div>
+        <div class="pie__col">
+            <p class="pie__titulo">Por ciudad</p>
+            <a href="indice/valencia/">València</a>
+            <a href="indice/alicante/">Alicante</a>
+            <a href="indice/benidorm/">Benidorm</a>
+            <a href="indice/denia/">Dénia</a>
+            <a href="indice/castellon/">Castelló</a>
         </div>
         <div class="pie__col">
             <p class="pie__titulo">Legal</p>
@@ -541,7 +559,7 @@
             <a href="legal/condiciones">Condiciones</a>
         </div>
     </div>
-    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, medido en diciembre de 2026. Los datos del mapa se ofrecen bajo la licencia ODbL.</p>
+    <p class="contenedor pie__fuentes">Restaurantes: Overture Maps Foundation (CDLA-Permissive 2.0) y © colaboradores de OpenStreetMap (ODbL). Índice Studio32, última actualización: diciembre de 2026. Datos del mapa bajo ODbL.</p>
 </footer>
 
 <script src="assets/portada/portada.js?v=20261227-2" defer></script>
