@@ -5,7 +5,7 @@ Aquí no se escribe ninguna nota a mano, y cada respuesta marcada se comprueba: 
 import html, importlib.util, json, re
 from pathlib import Path
 A = Path(__file__).resolve().parent; sp = importlib.util.spec_from_file_location('indice', A / 'generar-indice.py'); I = importlib.util.module_from_spec(sp); sp.loader.exec_module(I)
-SITE, HOST, e = I.SITE, I.HOST, html.escape; D = json.loads((SITE / 'informe' / 'datos.json').read_text(encoding='utf-8')); HOY, ARR = D['hoy'], D['arreglada']; VS = '20261227-1'
+SITE, HOST, e = I.SITE, I.HOST, html.escape; D = json.loads((SITE / 'informe' / 'datos.json').read_text(encoding='utf-8')); HOY, ARR = D['hoy'], D['arreglada']; VS='20261227-3'
 WA = lambda t: 'https://wa.me/34657695181?text=' + __import__('urllib.parse').parse.quote(t)
 CSS = f'\n    <link rel="stylesheet" href="{{pre}}assets/portada/sistema.css?v={VS}">'
 # (pregunta, idioma, {versión: (página, trozo exacto que la contesta)})
@@ -34,7 +34,8 @@ def informe():
           ('¿Una nota alta garantiza que ChatGPT me recomiende?', 'No, y nadie puede garantizarlo. Mide si una IA puede entrar en tu web y qué entiende. Es la parte que depende de ti.'),
           ('¿Tengo que cambiar el diseño de mi web?', 'Casi nunca. En el ejemplo, las dos webs se ven igual. Cambia lo que está escrito y cómo está escrito.'),
           ('¿Qué necesitáis de mí?', 'Para el análisis, solo la dirección de tu web. Para el arreglo, que nos confirmes los datos: horario, carta con precios y alérgenos.'),
-          ('¿Puedo dárselo a quien me lleva la web?', 'Sí. Lleva un anexo técnico pensado para esa persona. El informe es tuyo.')]
+          ('¿Puedo dárselo a quien me lleva la web?', 'Sí. Lleva un anexo técnico pensado para esa persona. El informe es tuyo.'),
+          ('¿Y si lo pago y no me sirve?', 'Si no encontramos nada útil que arreglar, no se cobra, y si ya lo habías pagado te lo devolvemos. Y si después nos encargas el arreglo, te descontamos los 49 €.')]
     pre, h = I.cabeza(ruta, titulo, desc, [I.migas(('El informe', ruta)), I.articulo(ruta, titulo, desc), I.faq(qs)], CSS)
     eh = {c['id']: c for b in HOY['bloques'] for c in b['checks']}; filas = ''; SIN = {'velocidad', 'https', 'web_viva'}   # las dos webs están en nuestro servidor: eso no se compara
     P = {'ok': ('bien', 'Bien'), 'aviso': ('medio', 'A medias'), 'mal': ('mal', 'Mal'), None: ('na', 'No aplica')}
@@ -137,7 +138,7 @@ def servicios():
     pre, h = I.cabeza(ruta, titulo, desc, [I.migas(('Servicios', ruta)), *grafo, I.faq(qs)], CSS)
     cartas = [('es', 'Español', ''), ('en', 'English', 'en/menu/'), ('it', 'Italiano', 'it/menu/'), ('fr', 'Français', 'fr/carte/'), ('de', 'Deutsch', 'de/speisekarte/'), ('nl', 'Nederlands', 'nl/menukaart/')]
     bot = ''.join(f'<button type="button" lang="{l}" data-src="../ejemplo/arreglada/{r or "carta/"}" aria-pressed="{"true" if l == "es" else "false"}">{n}</button>' for l, n, r in cartas)
-    webs = [('rescoldo', 'Rescoldo', 'Brasería. El fuego se aviva donde pones el dedo', '../ejemplo/rescoldo/'), ('arrossar', "L'Arrossar", 'Hotel. Mueve la hora y cae la tarde sobre el lago', '../ejemplo/arrossar/'), ('tereseta', 'Bar Tereseta', 'Vermut y tapas. Te dice si está abierto ahora', '../ejemplo/tereseta/')]
+    webs = [('rescoldo', 'Rescoldo', 'Brasería. Las chispas suben de verdad sobre la brasa', '../ejemplo/rescoldo/'), ('arrossar', "L'Arrossar", 'Hotel. Mueve la hora y cae la tarde sobre el lago', '../ejemplo/arrossar/'), ('tereseta', 'Bar Tereseta', 'Vermut y tapas. Te dice si está abierto ahora', '../ejemplo/tereseta/')]
     galeria = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="../assets/portada/webs/{i}.webp" width="960" height="600" loading="lazy" alt="Portada de la web de ejemplo {e(n)}"><b>{e(n)}</b><span>{t}</span></a>' for i, n, t, u in webs)
     I.escribir(ruta, h + f'''
 <header class="hero hero--corto hero--sis">
@@ -155,7 +156,7 @@ def servicios():
             <h2 class="titulo">Que una IA <em>lea bien tu web</em></h2>
             <p>Un turista pregunta en inglés dónde comer paella. Si tu web es una foto, un PDF y «Bienvenidos a nuestra casa», no hay nada que leer. Te decimos qué falla y lo arreglamos.</p>
             <ul class="lleva"><li>Análisis con cada fallo, su prueba y su arreglo</li><li>Horario igual en tu web, en Google y en TripAdvisor</li><li>Tu ficha de Google completa y la ficha para máquinas de tu web</li><li>Volvemos a medir a los 45 días</li></ul>
-            <p class="precio"><b>49 €</b> el análisis <span>Los cinco primeros restaurantes, gratis</span></p><p class="precio"><b>Desde 290 €</b> el arreglo</p>
+            <p class="precio"><b>49 €</b> el análisis <span>Los cinco primeros restaurantes, gratis. Si no hay nada útil que arreglar, no se cobra; y si nos encargas el arreglo, se descuenta</span></p><p class="precio"><b>Desde 290 €</b> el arreglo</p>
             <p class="acciones"><a class="boton boton--tinta" href="../informe/">Ver un informe entero</a><a class="boton boton--linea-osc" href="../auditoria/">Buscar mi restaurante</a></p>
         </div>
         <a class="serv__prueba salto-nota" href="../informe/" aria-label="Ver el ejemplo: de {HOY['nota']} a {ARR['nota']} puntos">
@@ -189,7 +190,7 @@ def servicios():
         </div>
         <a class="web-grande" href="../ejemplo/arreglada/" target="_blank" rel="noopener"><i><img src="../assets/portada/webs/muestra.webp" width="1600" height="900" loading="lazy" alt="Portada de la web de ejemplo La Muestra, arrocería inventada"></i><b>La Muestra</b><span>Arrocería. Ábrela y muévete por ella</span></a>
         <div class="webs">{galeria}</div>
-        <p class="nota-pie">Son diseños nuestros para negocios inventados, no trabajos para clientes. Todo lo que ves está hecho con código, sin una sola foto. En la tuya irían tus platos y tu local.</p>
+        <p class="nota-pie">Son diseños nuestros para negocios inventados, no trabajos para clientes. Las fotos son reales, de licencia libre. En la tuya irían las de tus platos y tu local.</p>
     </div>
 </section>
 

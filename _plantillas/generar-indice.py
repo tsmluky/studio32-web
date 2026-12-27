@@ -495,7 +495,7 @@ def cifras_y_mapa():
 - [Mapa y diagnóstico gratuito]({HOST}auditoria/): busca un restaurante y mira qué puede leer una IA de su web.
 - [Todos los servicios]({HOST}servicios/): visibilidad en IA, carta en seis idiomas, web nueva, agente de WhatsApp y herramientas a medida.
 - [Un informe de ejemplo, entero]({HOST}informe/): qué se mira, cómo se entrega y el PDF completo de un restaurante inventado.
-- [Precios]({HOST}#precio): análisis completo gratis para los cinco primeros restaurantes, después 49 € + IVA. Arreglos desde 290 € + IVA. Web nueva desde 900 € + IVA.
+- [Precios]({HOST}#precio): análisis completo gratis para los cinco primeros restaurantes, después 49 € + IVA (no se cobra si no hay nada útil que arreglar, y se descuenta si se encarga el arreglo). Arreglos desde 290 € + IVA. Web nueva desde 900 € + IVA.
 - Contacto: Francisco, francisco@studio32.es, +34 657 695 181.
 
 ## Datos

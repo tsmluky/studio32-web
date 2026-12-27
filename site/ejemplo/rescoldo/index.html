@@ -26,31 +26,23 @@ input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:
 .o{display:grid;grid-template-columns:1.2fr 1fr;gap:48px 8vw;border-top:1px solid #38261c}.o dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0;font-size:18px}.o dd{margin:0;font-weight:650}.o p{margin:26px 0 0;font-size:18px}.o .bt{margin-top:28px}
 .av{position:fixed;z-index:9;left:0;right:0;bottom:0;margin:0;padding:9px 4vw;background:#000;font-size:13px;color:#d8ccbf}.av a{color:#e3c07e}.h p,.h .r{margin-bottom:34px}
 @media(max-width:760px){nav{gap:18px;padding:18px 5vw}.h h1{top:17%;font-size:13.2vw}.h p{left:5vw;bottom:92px}.h .r{left:5vw;right:5vw;bottom:22px;text-align:center}.d,.o{grid-template-columns:1fr}.c li{grid-template-columns:1fr auto}.c li span{grid-column:1;grid-row:2;font-size:15px}.c li i{grid-row:1;grid-column:2}}
-</style>
+.fo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.92) contrast(1.05)}.h canvas{mix-blend-mode:screen}.h:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0604cc,transparent 45%,transparent 60%,#0b0604);pointer-events:none}.h h1,.h p,.h .r{z-index:2}
+.tr{width:auto!important;padding:0!important;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;gap:0 5vw}.tr img{width:100%;height:100%;object-fit:cover;display:block}.tr>img:first-child{grid-row:span 2;max-height:860px}.tr div{padding:8vw 4vw 4vw 0}.tr h2{font-size:clamp(38px,4.4vw,72px)}.tr p{color:var(--g);font-size:18px;max-width:28em}.tr .b{height:380px;width:62%}@media(max-width:760px){.tr{grid-template-columns:1fr}.tr>img:first-child{grid-row:auto;height:110vw}.tr div{padding:44px 20px 36px}.tr .b{width:100%;height:105vw}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Rescoldo","servesCuisine":["Carnes a la brasa"],"address":{"@type":"PostalAddress","streetAddress":"Carrer de la Brasa, 12","addressLocality":"València","addressCountry":"ES"},"telephone":"+34 600 000 000","openingHours":"Tu-Sa 20:00-23:30"}</script>
 </head>
 <body>
 <nav><a href="./">Rescoldo</a><a href="#carta">Carta</a><a href="#reservar">Reservar</a></nav>
-<header class="h"><canvas aria-hidden="true"></canvas><h1>Rescoldo</h1><p>Carne y verdura sobre leña de encina. En Ruzafa, València.</p><div class="r"><a class="bt" href="tel:+34600000000">Reservar mesa</a></div></header>
+<header class="h"><picture><source media="(max-width:760px)" srcset="brasa-m.webp"><img class="fo" src="brasa.webp" alt="Chuletas sobre la parrilla, con las brasas debajo" width="1920" height="1080" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas><h1>Rescoldo</h1><p>Carne y verdura sobre leña de encina. En Ruzafa, València.</p><div class="r"><a class="bt" href="tel:+34600000000">Reservar mesa</a></div></header>
 <main>
-<section class="d"><div><h2>Dinos el punto</h2><p>La sacamos del fuego unos grados antes y termina de hacerse en la tabla. Mueve el mando y verás cómo llega a tu mesa.</p>
-<div class="pto"><label for="p"><span id="n" aria-live="polite">Al punto</span><output id="g" for="p">56 °C</output></label><input id="p" type="range" min="46" max="70" value="56" aria-label="Punto de la carne, en grados"></div></div>
-<div class="corte" aria-hidden="true"><svg viewBox="0 0 580 400"><defs>
-<radialGradient id="c" cx=".5" cy=".5" r=".56" fx=".5" fy=".48"><stop id="c0" offset="0"/><stop id="c1" offset=".5"/><stop id="c2" offset=".83"/><stop offset=".94" stop-color="#6f4a37"/><stop offset="1" stop-color="#1d0d07"/></radialGradient>
-<filter id="v" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".014 .06" numOctaves="4" seed="8" result="t"/><feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .76  0 0 0 7 -4.15"/><feComposite in2="SourceGraphic" operator="in"/><feGaussianBlur stdDeviation=".5"/></filter>
-<filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></defs>
-<g filter="url(#b)"><path fill="#170a05" d="M66 206C50 104 148 34 280 40s262 48 256 152-108 170-250 170S82 308 66 206z"/><path fill="#e9cf9f" d="M80 214c-12-60 6-100 44-130 8 60-10 110 14 176 10 30 36 56 58 68-66-14-106-54-116-114z"/><path id="m" fill="url(#c)" d="M122 196C112 116 180 62 288 62s230 40 228 130-90 148-222 148-162-64-172-144z"/></g>
-<path filter="url(#v)" opacity=".3" fill="#fff" d="M136 196C126 124 190 76 288 76s214 34 212 116-86 134-208 134-146-58-156-130z"/></svg></div></section>
+<section class="tr"><img src="tabla.webp" alt="Carne cortada a la brasa con patatas asadas" width="1200" height="1290" loading="lazy"><div><h2>Del fuego a la tabla</h2><p>La carne reposa unos minutos antes de cortarla. Las patatas se hacen al lado, con la misma brasa.</p></div><img class="b" src="pinza.webp" alt="Un filete levantado con pinzas sobre la llama" width="800" height="880" loading="lazy"></section>
 <section class="c" id="carta"><h2>Carta</h2><ul>
 <li><b>Chuleta de vaca, 45 días</b><span>1 kg, para dos</span><i>62 €</i></li><li><b>Entraña</b><span>300 g, con chimichurri</span><i>24 €</i></li><li><b>Pluma ibérica</b><span>250 g</span><i>22 €</i></li><li><b>Pulpo a la brasa</b><span>Con patata y pimentón</span><i>21 €</i></li><li><b>Alcachofas</b><span>De Benicarló, en temporada</span><i>13 €</i></li><li><b>Puerros con romesco</b><span>Enterrados en la ceniza</span><i>12 €</i></li></ul></section>
 <section class="o" id="reservar"><div><h2>De martes a sábado, solo cenas</h2></div><div><dl><dt>Martes a jueves</dt><dd>20:00 – 23:00</dd><dt>Viernes y sábado</dt><dd>20:00 – 23:30</dd><dt>Domingo y lunes</dt><dd>Cerrado</dd></dl><p>Carrer de la Brasa, 12<br>46006 València</p><a class="bt" href="tel:+34600000000">Llamar: 600 000 000</a></div></section>
 </main>
 <p class="av">Restaurante inventado. <a href="../../servicios/#web">Volver a Studio32</a></p>
 <script>
-(()=>{ // el punto: interpola el color del corte entre temperaturas
-const T=[[46,'#a3122b','#b01c33','#bd4a4a'],[52,'#c22b3f','#c93c49','#c26a5c'],[56,'#d9596099','#d46d68','#b67661'],[62,'#c98a7a','#bd8470','#a06f5a'],[70,'#97705c','#8d6652','#7f5a46']].map(x=>x.map(v=>typeof v=='string'?v.slice(0,7):v)),h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=document.getElementById('p'),N=[[50,'Vuelta y vuelta'],[54,'Poco hecha'],[59,'Al punto'],[65,'Hecha'],[99,'Muy hecha']];
-const f=()=>{const t=+p.value;let i=T.findIndex(x=>x[0]>=t);i=Math.max(1,i);const a=T[i-1],b=T[i],k=(t-a[0])/(b[0]-a[0]);[1,2,3].forEach(j=>{const A=h(a[j]),B=h(b[j]);document.getElementById('c'+(j-1)).setAttribute('stop-color',`rgb(${A.map((v,n)=>Math.round(v+(B[n]-v)*k))})`)});document.getElementById('g').textContent=t+' °C';document.getElementById('n').textContent=N.find(x=>t<x[0])[1]};p.addEventListener('input',f);f();
-// el fuego: carbón, llama y chispas en un solo sombreador
+(()=>{
+// las chispas sobre la foto
 const c=document.querySelector('canvas'),g=c.getContext('webgl',{antialias:false,alpha:false});if(!g)return;const V='attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}',F=`precision highp float;uniform vec2 r;uniform float t,s;uniform vec3 m;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -59,17 +51,10 @@ vec3 cel(vec2 p){vec2 i=floor(p),f=fract(p);float d=9.,e=9.,id=0.;for(int y=-1;y
 vec3 brasa(float k){return vec3(1.2,.17,.02)*k+vec3(1.1,.52,.08)*k*k*k+vec3(.6,.7,.45)*pow(k,6.)*.7;}
 void main(){vec2 u=gl_FragCoord.xy/r.y;float A=r.x/r.y;vec2 M=vec2(m.x*A,m.y);float av=m.z*exp(-3.2*length((u-M)*vec2(1.,.75)));vec3 c=vec3(.028,.014,.009);
 float H=.34;
-// llama: lenguas altas, deformadas hacia arriba
-float yy=max(0.,u.y-H+.1);vec2 q=vec2(u.x*3.4,u.y*1.7-t*.95);q.x+=(b(vec2(u.x*2.6,u.y*2.2-t*.6))-.5)*1.5*(.25+yy*1.7);float w=b(q)*.62+b(q*2.3+4.)*.38;float alto=.30+.34*b(vec2(u.x*1.9,t*.22))+av*.42;float cu=1.-yy/alto;float ll=smoothstep(.0,.5,w-.47+cu*.46)*smoothstep(-.02,.3,cu)*smoothstep(H-.1,H+.03,u.y);
-c+=brasa(clamp(ll*1.12,0.,1.2));c+=vec3(.42,.085,.012)*exp(-3.*max(0.,u.y-H))*(.5+.16*n(vec2(t*1.6,2.))+av*.6);
-// leña hecha brasa: trozos con ceniza, encendidos por zonas y por debajo
-if(u.y<H+.05){float z=1./(H+.2-u.y);vec2 p=vec2((u.x-A*.5)*z*1.5,z*2.6);p+=.22*vec2(n(p*2.6),n(p*2.6+9.));vec3 v=cel(p);float gr=b(p*6.),gf=b(p*17.);float cal=smoothstep(.3,.75,b(p*.55+vec2(t*.05,-t*.03)))*.8+.25*n(vec2(t*.8+v.z*20.,v.z*9.))+av*.8;
-float lado=smoothstep(.22,.62,v.x+gr*.2);float grieta=smoothstep(.075,.0,v.y);float piel=smoothstep(.52,.78,gr*.62+gf*.4+cal*.22-.12);
-float k=lado*cal*.62*(.6+.6*gf)+grieta*(.25+cal*.75)+piel*cal*.42;vec3 ash=mix(vec3(.045,.03,.026),vec3(.36,.32,.3),smoothstep(.42,.72,gf*.6+gr*.5)*(.25+.6*v.z)*(1.-lado));vec3 co=ash*(.55+.6*ll)+brasa(clamp(k,0.,1.12));
-float bo=smoothstep(H+.05,H-.03,u.y+.05*n(vec2(u.x*11.,1.)));c=mix(c,co*(.55+.45*smoothstep(-.02,.2,u.y)),bo);}
+c=vec3(0.);
 // chispas
 for(int i=0;i<26;i++){float f=float(i),v=.16+.22*h(vec2(f,1.)),y=fract(t*v*.55+h(vec2(f,2.)));vec2 p=vec2(A*h(vec2(f,3.+floor(t*v*.55+h(vec2(f,2.)))))+.07*sin(t*1.7+f*2.)*y+.05*sin(t*.6+f),H*.8+y*.85);float d=length((u-p)*vec2(1.,.6));c+=vec3(1.,.5,.13)*(1.-y)*(1.-y)*smoothstep(.0042,.0,d)*2.+vec3(.5,.14,.02)*(1.-y)*exp(-d*170.)*.7;}
-c*=1.-s*.9;c=1.-exp(-c*1.35);gl_FragColor=vec4(pow(c,vec3(.92))+(h(gl_FragCoord.xy+t)-.5)*.018,1.);}`;
+c*=1.-s*.9;c=1.-exp(-c*1.6);gl_FragColor=vec4(pow(c,vec3(.92))+(h(gl_FragCoord.xy+t)-.5)*.018,1.);}`;
 const S=(y,x)=>{const o=g.createShader(y);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},P=g.createProgram();try{g.attachShader(P,S(g.VERTEX_SHADER,V));g.attachShader(P,S(g.FRAGMENT_SHADER,F));g.linkProgram(P)}catch(e){console.error(e);c.remove();return}g.useProgram(P);
 g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');g.vertexAttribPointer(g.getAttribLocation(P,'a'),2,g.FLOAT,false,0,0);
 const U=k=>g.getUniformLocation(P,k),ur=U('r'),ut=U('t'),us=U('s'),um=U('m'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;let e=.62,M=[.5,.3,0],me=0,ver=true,ult=0,lento=0;
