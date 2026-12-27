@@ -409,5 +409,11 @@ img, svg { display: block; }
   .measurement-actions button { padding: 9px 10px !important; font-size: 13px !important; min-height: 0 !important; }
 }
 
-/* en el escritorio el aviso va a la derecha: a la izquierda tapaba el buscador del hero */
-@media (min-width: 1000px) { .measurement-panel { inset: auto 20px 20px auto !important; width: 440px !important; padding: 16px 20px !important; } }
+/* en el escritorio, una barra fina abajo: el panel tapaba el buscador o el mapa del hero */
+@media (min-width: 1000px) {
+  .measurement-panel { inset: auto 0 0 0 !important; width: 100% !important; max-width: none !important; border-radius: 0 !important; border-width: 3px 0 0 !important; padding: 12px max(24px, calc(50vw - 600px)) !important; }
+  .measurement-panel:not([hidden]) { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; align-items: center; font-size: 13.5px !important; }
+  .measurement-panel h2 { font-size: 14px !important; margin: 0 !important; grid-column: 1; }
+  .measurement-panel p { margin: 0 !important; grid-column: 1; }
+  .measurement-actions { grid-column: 2; grid-row: 1 / span 3; margin: 0 !important; }
+}
